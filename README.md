@@ -29,3 +29,9 @@ python -m colector.actualizar --sin-red --informe
 El flujo programado realiza dos intentos diarios para la TRM, conserva la última
 observación válida ante fallos y genera informe el domingo al segundo intento.
 La rama datos es necesaria antes de la primera ejecución. El flujo no cosecha tiendas aún.
+
+### Lenguaje y experiencia de consulta
+
+`sitio/vocabulario.js` mantiene el vocabulario editorial de Trama separado de las fuentes. La búsqueda admite términos técnicos y expresiones cotidianas, pero no altera los nombres de producto, referencias ni composiciones originales. Las definiciones son orientativas; los conceptos y colecciones publicados por cada marca necesitan registros con fuente y fecha. Los calces no se consideran equivalentes por defecto. No se deducen procesos, calidad o indicadores internos a partir de las fichas.
+
+Validación local: `node --test pruebas/vocabulario.test.js` y `python -m unittest discover -s pruebas`.
