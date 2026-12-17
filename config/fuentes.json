@@ -1,0 +1,24 @@
+{
+  "mercado": "Colombia",
+  "politica": "Solo datos públicos permitidos, sin evasión de controles. Activar por fuente después de revisar método, condiciones y trazabilidad.",
+  "catalogos": [
+    {"marca":"Chevignon","grupo_operador":"Grupo Uribe","url":"https://www.chevignon.com.co/","estado":"pendiente de autorización técnica"},
+    {"marca":"Americanino","grupo_operador":"Grupo Uribe","estado":"pendiente de revisión"},
+    {"marca":"Mango","grupo_operador":"Grupo Uribe","estado":"pendiente de revisión"},
+    {"marca":"Naf Naf","grupo_operador":"Grupo Uribe","estado":"pendiente de revisión"},
+    {"marca":"Esprit","grupo_operador":"Grupo Uribe","estado":"pendiente de revisión"},
+    {"marca":"G-Star RAW","grupo_operador":"Grupo Uribe","estado":"pendiente de revisión"},
+    {"marca":"American Eagle","grupo_operador":"Grupo Uribe","estado":"pendiente de revisión"},
+    {"marca":"Rifle","grupo_operador":"Grupo Uribe","estado":"pendiente de revisión"},
+    {"marca":"Vélez","url":"https://www.velez.com.co/","estado":"pendiente de autorización técnica"},
+    {"marca":"Levi's","url":"https://www.levi.com.co/","estado":"pendiente de autorización técnica"},
+    {"marca":"Diesel","estado":"pendiente de revisión"},
+    {"marca":"Zara","estado":"pendiente de revisión"},
+    {"marca":"Tennis","estado":"pendiente de revisión"},
+    {"marca":"Bosi","estado":"pendiente de revisión"},
+    {"marca":"Studio F","estado":"pendiente de revisión"}
+  ],
+  "multimarcas":[{"nombre":"Fruta Fresca","url":"https://www.frutafresca.com.co/","estado":"pendiente de autorización técnica"},{"nombre":"Falabella","url":"https://www.falabella.com.co/","estado":"pendiente de revisión"}],
+  "estadisticas":[{"nombre":"TRM","fuente":"Superintendencia Financiera de Colombia","url":"https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3","endpoint":"https://www.datos.gov.co/resource/32sa-8pi3.json","estado":"adaptador inicial"}],
+  "medios":[{"nombre":"Vogue Business","url":"https://www.vogue.com/business","estado":"pendiente de revisión"},{"nombre":"FashionNetwork","url":"https://www.fashionnetwork.com/","estado":"pendiente de revisión"},{"nombre":"Retail Dive","url":"https://www.retaildive.com/","estado":"pendiente de revisión"},{"nombre":"Inexmoda","url":"https://inexmoda.org.co/","estado":"pendiente de revisión"}]
+}

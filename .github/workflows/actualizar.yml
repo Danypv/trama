@@ -1,0 +1,45 @@
+name: Trama · actualizar datos
+on:
+  schedule:
+    - cron: '31 12,22 * * *' # 07:31 y 17:31 Colombia
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trama-datos
+  cancel-in-progress: false
+jobs:
+  cosecha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/checkout@v6
+        with:
+          ref: datos
+          path: historico
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Recuperar datos y producir informe dominical
+        run: |
+          cp historico/sitio/datos/estado.json sitio/datos/estado.json
+          cp historico/sitio/informe.html sitio/informe.html
+          if [ "$(TZ=America/Bogota date +%u)" = 7 ] && [ "$(TZ=America/Bogota date +%H)" -ge 17 ]; then
+            python -m colector.actualizar --informe
+          else
+            python -m colector.actualizar
+          fi
+          python -m unittest discover -s pruebas
+          cp sitio/datos/estado.json sitio/datos/estado.js historico/sitio/datos/
+          cp sitio/informe.html historico/sitio/
+      - name: Conservar historial
+        working-directory: historico
+        run: |
+          git config user.name "Trama DE+Lab"
+          git config user.email "actions@users.noreply.github.com"
+          git add sitio/datos/estado.json sitio/datos/estado.js sitio/informe.html
+          git diff --cached --quiet || git commit -m "Observación de Trama $(TZ=America/Bogota date +%F)"
+          git push origin HEAD:datos

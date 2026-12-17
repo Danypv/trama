@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "mercado": "CO",
+  "moneda": "COP",
+  "tipo": "muestra_manual",
+  "productos": [
+    {
+      "brand": "Chevignon",
+      "name": "Jean Straight Fit para hombre",
+      "ref": "332H035",
+      "fit": "Straight",
+      "rise": "Medio",
+      "price": null,
+      "original": null,
+      "materials": {
+        "Algodón": 94,
+        "Poliéster": 4,
+        "Elastano": 2
+      },
+      "url": "https://www.chevignon.com.co/jean-straight-fit-para-hombre-332h035-azu193924/p",
+      "date": "Rastreo previo: aproximadamente octubre de 2026"
+    },
+    {
+      "brand": "Levi's",
+      "name": "Jean 505 Regular para hombre",
+      "ref": "00505-3438",
+      "fit": "Regular",
+      "rise": "Medio",
+      "price": 197940,
+      "original": 329900,
+      "materials": {
+        "Algodón": 99,
+        "Poliéster": 0,
+        "Elastano": 1
+      },
+      "url": "https://www.levi.com.co/jean-505-regular-levis-para-hombre-regular-238592-16139/p",
+      "date": "Rastreo: 17 dic. 2026"
+    },
+    {
+      "brand": "Levi's",
+      "name": "Jean 505 Regular para hombre",
+      "ref": "00505-4891",
+      "fit": "Regular",
+      "rise": "Medio",
+      "price": 179940,
+      "original": 299900,
+      "materials": {
+        "Algodón": 98,
+        "Poliéster": 0,
+        "Elastano": 2
+      },
+      "url": "https://www.levi.com.co/jeans-505-regular-levis-para-hombre-regular-235305/p",
+      "date": "Rastreo previo: aproximadamente septiembre de 2026"
+    }
+  ],
+  "trm": null,
+  "ultimo_intento": null
+}
