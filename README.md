@@ -35,3 +35,7 @@ La rama datos es necesaria antes de la primera ejecución. El flujo no cosecha t
 `sitio/vocabulario.js` mantiene el vocabulario editorial de Trama separado de las fuentes. La búsqueda admite términos técnicos y expresiones cotidianas, pero no altera los nombres de producto, referencias ni composiciones originales. Las definiciones son orientativas; los conceptos y colecciones publicados por cada marca necesitan registros con fuente y fecha. Los calces no se consideran equivalentes por defecto. No se deducen procesos, calidad o indicadores internos a partir de las fichas.
 
 Validación local: `node --test pruebas/vocabulario.test.js` y `python -m unittest discover -s pruebas`.
+
+### Perfil de conceptos por marca
+
+` sitio/conceptos.js ` conserva ejemplos observados por marca, tipo, alcance, URL y fecha. La selección manual no es una medición de tendencias ni un catálogo cosechado. Fruta Fresca se representa como canal multimarca. El vocabulario común se mantiene separado. No se convierte una afirmación comercial en una certificación.

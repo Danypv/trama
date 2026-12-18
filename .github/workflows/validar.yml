@@ -15,4 +15,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check sitio/app.js
-      - run: node --test pruebas/vocabulario.test.js
+      - run: node --check sitio/conceptos.js
+      - run: node --test pruebas/*.test.js
