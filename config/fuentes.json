@@ -195,5 +195,15 @@
       "Si la fuente no permite reutilización, requiere pago o no ofrece cobertura suficiente, registrar sin dato y motivo; no imputar cero ni reconstruir cifras.",
       "No almacenar datos personales ni credenciales de comercios."
     ]
+  },
+  "retencion": {
+    "dias_calendario": 15,
+    "zona_horaria": "America/Bogota",
+    "ventana": "día de ejecución y 14 días anteriores; incluye observaciones que todavía tienen vigencia dentro de ese intervalo",
+    "purga": "en cada actualización programada y manual, incluso si falla la consulta externa",
+    "ultimo_estado": "mantener una sola observación válida de referencia si no hay ninguna vigente en la ventana; marcarla vencida, fuera del histórico",
+    "catalogos": "cuando se activen, conservar catálogo vigente y observaciones fechadas de los últimos 15 días; no acumular capturas brutas ni imágenes ajenas",
+    "informes": "un único informe semanal publicado, reemplazado con el siguiente",
+    "git": "la purga afecta datos activos, no elimina commits ni garantiza eliminación física de objetos Git"
   }
 }

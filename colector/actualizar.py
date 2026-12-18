@@ -31,8 +31,28 @@ def validar(filas):
         registros.append({"valor":str(v),"vigenciadesde":inicio.isoformat(),"vigenciahasta":fin.isoformat()})
     return registros
 
+def hoy_colombia():
+    return dt.datetime.now(ZoneInfo("America/Bogota")).date()
+
+def recortar_trm(estado, hoy=None):
+    """Ventana inclusiva de quince fechas locales; conserva la última válida aparte."""
+    hoy = hoy or hoy_colombia()
+    corte = hoy - dt.timedelta(days=14)
+    estado["retencion"] = {"dias":15,"desde":corte.isoformat(),"hasta":hoy.isoformat(),"zona":"America/Bogota"}
+    trm = estado.get("trm")
+    if not trm:
+        return estado
+    registros = trm.get("registros", [])
+    candidatos = registros + ([trm["ultima_valida"]] if trm.get("ultima_valida") else [])
+    if candidatos:
+        ultima = max(candidatos, key=lambda x:x["vigenciadesde"])
+        trm["ultima_valida"] = ultima
+        trm["ultima_valida_vencida"] = dt.date.fromisoformat(ultima["vigenciahasta"]) < hoy
+    trm["registros"] = [x for x in registros if dt.date.fromisoformat(x["vigenciahasta"]) >= corte and dt.date.fromisoformat(x["vigenciadesde"]) <= hoy]
+    return estado
+
 def recolectar(estado):
-    query=urlencode({"$select":"valor,vigenciadesde,vigenciahasta","$order":"vigenciadesde DESC","$limit":60})
+    query=urlencode({"$select":"valor,vigenciadesde,vigenciahasta","$order":"vigenciadesde DESC","$limit":30})
     req=Request(ENDPOINT+"?"+query,headers={"User-Agent":"Trama-DE+Lab/0.1 (https://somosdemas.com/lab/trama/; contact: https://somosdemas.com/)"})
     try:
         with urlopen(req,timeout=25) as resp:
@@ -46,18 +66,20 @@ def recolectar(estado):
     except Exception as e:
         estado["ultimo_intento"]={"fecha":stamp(),"estado":"error","tipo":type(e).__name__}
         print("Advertencia: se conserva última observación válida:",type(e).__name__)
-    return estado
+    return recortar_trm(estado)
 
 def publicar(estado, informe=False):
+    recortar_trm(estado)
     texto=json.dumps(estado,ensure_ascii=False,indent=2)
     PATH.write_text(texto+"\n",encoding="utf-8")
     (PATH.parent/"estado.js").write_text("const TRAMA = "+texto+";\n",encoding="utf-8")
     report=SITIO/"informe.html"
     if not informe and report.exists(): return
     trm=estado.get("trm")
-    if trm and trm["registros"]:
-        ultimo=trm["registros"][0]
-        dato=f'<p>Última TRM de la serie: {escape(ultimo["valor"])} COP/USD, vigente desde {escape(ultimo["vigenciadesde"])} hasta {escape(ultimo["vigenciahasta"])}. Consulta válida: {escape(trm["consultado"])}.</p>'
+    if trm and (trm.get("registros") or trm.get("ultima_valida")):
+        ultimo=trm.get("ultima_valida") or trm["registros"][0]
+        vigencia = "Dato vencido; se conserva como referencia, no como cotización actual." if trm.get("ultima_valida_vencida") else "Consultar vigencia indicada."
+        dato=f'<p>Última TRM observada: {escape(ultimo["valor"])} COP/USD, vigente desde {escape(ultimo["vigenciadesde"])} hasta {escape(ultimo["vigenciahasta"])}. Consulta válida: {escape(trm["consultado"])}. {vigencia}</p>'
     else:
         dato="<p>Sin observación válida automatizada todavía.</p>"
     fuentes="".join(f'<li><a href="{escape(p["url"],quote=True)}">{escape(p["brand"])} · {escape(p["ref"])}</a> — {escape(p["date"])}</li>' for p in estado["productos"])

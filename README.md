@@ -48,3 +48,8 @@ La búsqueda y el selector de siluetas usan los nombres observados en los datos 
 Trama utiliza exclusivamente fuentes gratuitas con condiciones de acceso y reutilización compatibles con el proyecto. No contrata suscripciones ni APIs de pago. No elude controles ni publica información privada. Si no existe un dato gratuito verificable, se marca como sin dato y se registra la causa.
 
 Pulso digital está planificado en `config/fuentes.json`, pero no hay un colector de tráfico activo. Google Trends mide interés de búsqueda relativo, no sesiones; las herramientas de tráfico externo ofrecen estimaciones si hay cobertura. No se publicarán cifras sin URL de evidencia, metodología, fecha, periodo, geografía, alcance y naturaleza de la medida. Los indicadores se compararán solo bajo condiciones homogéneas y no se mezclarán datos de diferentes proveedores, mercados o escalas incompatibles. Los datos de terceros solo se redistribuyen cuando lo permitan sus condiciones. El coste planeado de fuentes es COP 0.
+
+
+### Retención de observaciones
+
+Ventana móvil de 15 días calendario en America/Bogota: día de ejecución más 14 días previos. Cada ejecución recorta la serie TRM, aun con fallos de consulta; se conserva separada la última observación válida, identificando si su vigencia terminó. Un único informe semanal reemplaza el anterior. El catálogo manual inicial y las fuentes/metodología no se purgan, pues no son series históricas. Cuando se incorporen colectores comerciales, conservar el catálogo vigente y purgar sus observaciones fechadas fuera de la ventana; sin guardar capturas brutas indefinidamente. La depuración afecta los datos activos que lee la interfaz, no elimina el historial de commits de Git; no se reescribe la rama.
