@@ -85,6 +85,11 @@
     {
       "marca": "Studio F",
       "estado": "pendiente de revisión"
+    },
+    {
+      "marca": "Superdry",
+      "url": "https://www.superdry.com.co/",
+      "estado": "pendiente de revisión"
     }
   ],
   "multimarcas": [
