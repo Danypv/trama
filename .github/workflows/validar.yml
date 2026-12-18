@@ -17,3 +17,8 @@ jobs:
       - run: node --check sitio/app.js
       - run: node --check sitio/conceptos.js
       - run: node --test pruebas/*.test.js
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s pruebas

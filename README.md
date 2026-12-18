@@ -53,3 +53,10 @@ Pulso digital está planificado en `config/fuentes.json`, pero no hay un colecto
 ### Retención de observaciones
 
 Ventana móvil de 15 días calendario en America/Bogota: día de ejecución más 14 días previos. Cada ejecución recorta la serie TRM, aun con fallos de consulta; se conserva separada la última observación válida, identificando si su vigencia terminó. Un único informe semanal reemplaza el anterior. El catálogo manual inicial y las fuentes/metodología no se purgan, pues no son series históricas. Cuando se incorporen colectores comerciales, conservar el catálogo vigente y purgar sus observaciones fechadas fuera de la ventana; sin guardar capturas brutas indefinidamente. La depuración afecta los datos activos que lee la interfaz, no elimina el historial de commits de Git; no se reescribe la rama.
+
+
+### Primera cosecha piloto: importación autorizada
+
+Chevignon y Vélez son las primeras fuentes candidatas. Sus condiciones restringen la reproducción de contenido; el registro incluye enlaces a esos términos. No se habilita un rastreador de catálogos sin aclarar automatización y reutilización. Los permisos se registran por marca, fuente y alcance antes de activar la importación. No se solicitan datos internos o privados de la empresa.
+
+El validador `python -m colector.importar_catalogo lote.json` verifica un lote JSON autorizado, mercado CO, moneda COP, dominio, referencia, variante, fecha, precios y composición. Acepta datos faltantes sin inventarlos, rechaza duplicados y observa la ventana de 15 días. Solo valida; no descarga ni publica. Se requiere una fuente autorizada registrada (`importacion_autorizada: true`) y una decisión separada para incorporar el lote al sitio. Ejemplo de contrato vacío en `config/lote_catalogo.json`. No subir lotes de origen interno ni documentación confidencial al repositorio público.

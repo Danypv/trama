@@ -6,95 +6,116 @@
       "marca": "Chevignon",
       "grupo_operador": "Grupo Uribe",
       "url": "https://www.chevignon.com.co/",
-      "estado": "pendiente de autorización técnica",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "estado": "pendiente de aclarar autorización de automatización y reutilización pública",
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.chevignon.com.co/terminos-condiciones",
+      "revision": "Los términos restringen la reproducción y el uso comercial del contenido. No activar extracción masiva sin aclarar permiso y reglas técnicas."
     },
     {
       "marca": "Americanino",
       "grupo_operador": "Grupo Uribe",
       "estado": "pendiente de revisión",
       "url": "https://www.americanino.com/",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false
     },
     {
       "marca": "Mango",
       "grupo_operador": "Grupo Uribe",
       "estado": "pendiente de revisión",
       "url": "https://shop.mango.com/co/es",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false
     },
     {
       "marca": "Naf Naf",
       "grupo_operador": "Grupo Uribe",
       "estado": "pendiente de revisión",
       "url": "https://www.nafnaf.com.co/",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false
     },
     {
       "marca": "Esprit",
       "grupo_operador": "Grupo Uribe",
       "estado": "pendiente de revisión",
       "url": "https://www.esprit.com.co/",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false
     },
     {
       "marca": "G-Star RAW",
       "grupo_operador": "Grupo Uribe",
       "estado": "pendiente de revisión",
       "url": "https://www.g-star.com.co/",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false
     },
     {
       "marca": "American Eagle",
       "grupo_operador": "Grupo Uribe",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Rifle",
       "grupo_operador": "Grupo Uribe",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Vélez",
       "url": "https://www.velez.com.co/",
-      "estado": "pendiente de autorización técnica",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "estado": "pendiente de aclarar autorización de automatización y reutilización pública",
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.velez.com.co/institucional/terminos-y-condiciones",
+      "revision": "Los términos restringen la reproducción y el uso comercial del contenido. No activar extracción masiva sin aclarar permiso y reglas técnicas."
     },
     {
       "marca": "Levi's",
       "url": "https://www.levi.com.co/",
       "estado": "pendiente de autorización técnica",
-      "conceptos": "selección editorial con fuente; cosecha pendiente"
+      "conceptos": "selección editorial con fuente; cosecha pendiente",
+      "importacion_autorizada": false
     },
     {
       "marca": "Diesel",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Zara",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Tennis",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Bosi",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Studio F",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Superdry",
       "url": "https://www.superdry.com.co/",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     },
     {
       "marca": "Whitman",
       "url": "https://whitmanstore.com.co/",
-      "estado": "pendiente de revisión"
+      "estado": "pendiente de revisión",
+      "importacion_autorizada": false
     }
   ],
   "multimarcas": [
