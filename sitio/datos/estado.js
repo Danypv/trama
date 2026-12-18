@@ -53,6 +53,77 @@ const TRAMA = {
       "date": "Rastreo previo: aproximadamente septiembre de 2026"
     }
   ],
-  "trm": null,
-  "ultimo_intento": null
+  "trm": {
+    "registros": [
+      {
+        "valor": "3459.43",
+        "vigenciadesde": "2026-12-18",
+        "vigenciahasta": "2026-12-18"
+      },
+      {
+        "valor": "3476.11",
+        "vigenciadesde": "2026-12-17",
+        "vigenciahasta": "2026-12-17"
+      },
+      {
+        "valor": "3505.18",
+        "vigenciadesde": "2026-12-16",
+        "vigenciahasta": "2026-12-16"
+      },
+      {
+        "valor": "3502.5",
+        "vigenciadesde": "2026-12-15",
+        "vigenciahasta": "2026-12-15"
+      },
+      {
+        "valor": "3507.07",
+        "vigenciadesde": "2026-12-12",
+        "vigenciahasta": "2026-12-14"
+      },
+      {
+        "valor": "3530.93",
+        "vigenciadesde": "2026-12-11",
+        "vigenciahasta": "2026-12-11"
+      },
+      {
+        "valor": "3486.37",
+        "vigenciadesde": "2026-12-10",
+        "vigenciahasta": "2026-12-10"
+      },
+      {
+        "valor": "3490.52",
+        "vigenciadesde": "2026-12-08",
+        "vigenciahasta": "2026-12-09"
+      },
+      {
+        "valor": "3523.12",
+        "vigenciadesde": "2026-12-05",
+        "vigenciahasta": "2026-12-07"
+      },
+      {
+        "valor": "3517.43",
+        "vigenciadesde": "2026-12-04",
+        "vigenciahasta": "2026-12-04"
+      }
+    ],
+    "consultado": "2026-12-18T12:50:33-05:00",
+    "fuente": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3",
+    "unidad": "COP/USD",
+    "ultima_valida": {
+      "valor": "3459.43",
+      "vigenciadesde": "2026-12-18",
+      "vigenciahasta": "2026-12-18"
+    },
+    "ultima_valida_vencida": false
+  },
+  "ultimo_intento": {
+    "fecha": "2026-12-18T12:50:33-05:00",
+    "estado": "correcto"
+  },
+  "retencion": {
+    "dias": 15,
+    "desde": "2026-12-04",
+    "hasta": "2026-12-18",
+    "zona": "America/Bogota"
+  }
 };
