@@ -1,6 +1,6 @@
 {
   "mercado": "Colombia",
-  "politica": "Solo datos públicos permitidos, sin evasión de controles. Activar por fuente después de revisar método, condiciones y trazabilidad.",
+  "politica": "Solo datos públicos permitidos, sin evasión de controles. Activar por fuente después de revisar método, condiciones, trazabilidad y derechos de reutilización. Sin suscripciones, APIs de pago, pruebas que se conviertan en cobros ni gastos automáticos.",
   "catalogos": [
     {
       "marca": "Chevignon",
@@ -139,5 +139,61 @@
       "url": "https://inexmoda.org.co/",
       "estado": "pendiente de revisión"
     }
-  ]
+  ],
+  "pulso_digital": {
+    "estado": "planificado; sin cosecha ni estimaciones registradas",
+    "mercado": "CO",
+    "costo_maximo_COP": 0,
+    "fuentes": [
+      {
+        "nombre": "Google Trends",
+        "url": "https://trends.google.com/",
+        "metodologia": "https://support.google.com/trends/answer/4365533?hl=es",
+        "indicador": "interés relativo de búsqueda, escala 0–100",
+        "estado": "consulta/exportación pública; API alfa solo si acceso gratuito autorizado",
+        "automatizacion": "pendiente de comprobar acceso y condiciones"
+      },
+      {
+        "nombre": "Similarweb",
+        "url": "https://www.similarweb.com/",
+        "metodologia": "https://support.similarweb.com/hc/en-us/articles/360002219177-Similarweb-s-Data-Accuracy",
+        "indicador": "tráfico web estimado si está públicamente disponible",
+        "estado": "candidata: exclusivamente datos gratuitos cuya reutilización esté permitida",
+        "automatizacion": "no activa; no extraer de áreas restringidas"
+      },
+      {
+        "nombre": "Semrush",
+        "url": "https://www.semrush.com/",
+        "metodologia": "https://www.semrush.com/semrush-questions/",
+        "indicador": "tráfico estimado si está públicamente disponible",
+        "estado": "candidata: exclusivamente datos gratuitos cuya reutilización esté permitida",
+        "automatizacion": "no activa; no extraer de áreas restringidas"
+      }
+    ],
+    "campos_obligatorios": [
+      "marca",
+      "dominio_o_consulta",
+      "indicador",
+      "valor_o_nulo",
+      "unidad",
+      "periodo_inicio",
+      "periodo_fin",
+      "fecha_consulta",
+      "geografia_dato",
+      "alcance_dominio_o_consulta",
+      "fuente_url",
+      "metodologia_url",
+      "naturaleza_medida",
+      "condiciones_reutilizacion",
+      "estado_cobertura"
+    ],
+    "reglas": [
+      "El interés de búsqueda no representa visitas, usuarios únicos, compras ni ventas.",
+      "Comparar únicamente observaciones con igual proveedor, indicador, periodo, alcance y geografía; no mezclar datos globales con datos colombianos.",
+      "En Google Trends, conservar parámetros y escala de la consulta; no comparar escalas de consultas independientes sin calibración documentada.",
+      "El tráfico estimado no equivale a datos internos de analítica web.",
+      "Si la fuente no permite reutilización, requiere pago o no ofrece cobertura suficiente, registrar sin dato y motivo; no imputar cero ni reconstruir cifras.",
+      "No almacenar datos personales ni credenciales de comercios."
+    ]
+  }
 }

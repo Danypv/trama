@@ -32,7 +32,7 @@ La rama datos es necesaria antes de la primera ejecución. El flujo no cosecha t
 
 ### Lenguaje y experiencia de consulta
 
-`sitio/vocabulario.js` mantiene el vocabulario editorial de Trama separado de las fuentes. La búsqueda admite términos técnicos y expresiones cotidianas, pero no altera los nombres de producto, referencias ni composiciones originales. Las definiciones son orientativas; los conceptos y colecciones publicados por cada marca necesitan registros con fuente y fecha. Los siluetas no se consideran equivalentes por defecto. No se deducen procesos, calidad o indicadores internos a partir de las fichas.
+`sitio/vocabulario.js` mantiene el vocabulario editorial de Trama separado de las fuentes. La búsqueda admite términos técnicos y expresiones cotidianas, pero no altera los nombres de producto, referencias ni composiciones originales. Las definiciones son orientativas; los conceptos y colecciones publicados por cada marca necesitan registros con fuente y fecha. Las siluetas no se consideran equivalentes por defecto. No se deducen procesos, calidad o indicadores internos a partir de las fichas.
 
 Validación local: `node --test pruebas/vocabulario.test.js` y `python -m unittest discover -s pruebas`.
 
@@ -41,3 +41,10 @@ Validación local: `node --test pruebas/vocabulario.test.js` y `python -m unitte
 `sitio/conceptos.js` conserva ejemplos observados por marca, tipo, alcance, URL y fecha. La selección manual no es una medición de tendencias ni un catálogo cosechado. Fruta Fresca se representa como canal multimarca. El vocabulario común se mantiene separado. No se convierte una afirmación comercial en una certificación.
 
 La búsqueda y el selector de siluetas usan los nombres observados en los datos y equivalencias editoriales específicas. No se presume equivalencia entre siluetas de marcas diferentes.
+
+
+### Política de gratuidad y trazabilidad
+
+Trama utiliza exclusivamente fuentes gratuitas con condiciones de acceso y reutilización compatibles con el proyecto. No contrata suscripciones ni APIs de pago. No elude controles ni publica información privada. Si no existe un dato gratuito verificable, se marca como sin dato y se registra la causa.
+
+Pulso digital está planificado en `config/fuentes.json`, pero no hay un colector de tráfico activo. Google Trends mide interés de búsqueda relativo, no sesiones; las herramientas de tráfico externo ofrecen estimaciones si hay cobertura. No se publicarán cifras sin URL de evidencia, metodología, fecha, periodo, geografía, alcance y naturaleza de la medida. Los indicadores se compararán solo bajo condiciones homogéneas y no se mezclarán datos de diferentes proveedores, mercados o escalas incompatibles. Los datos de terceros solo se redistribuyen cuando lo permitan sus condiciones. El coste planeado de fuentes es COP 0.
