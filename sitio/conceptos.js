@@ -128,7 +128,7 @@ const catalog = {
         {
           "term": "Baggy Fit",
           "type": "Silueta",
-          "plain": "Calce de aspecto holgado; su amplitud exacta depende del modelo.",
+          "plain": "Ajuste de aspecto holgado; su amplitud exacta depende del modelo.",
           "source": "https://www.americanino.com/jeans",
           "scope": "Categoría de jeans",
           "checked": "2026-12-17"
@@ -144,7 +144,7 @@ const catalog = {
         {
           "term": "Slim and Straight fit",
           "type": "Silueta",
-          "plain": "Denominación combinada descrita por la marca con bota recta; no se reduce a un único calce genérico.",
+          "plain": "Denominación combinada descrita por la marca con bota recta; no se reduce a un único ajuste genérico.",
           "source": "https://www.americanino.com/somos-denim",
           "scope": "Selección de denim",
           "checked": "2026-12-17"
@@ -268,7 +268,7 @@ const catalog = {
         {
           "term": "D-Staq Slim",
           "type": "Línea o modelo",
-          "plain": "Nombre comercial de un modelo publicado en Colombia; el calce se verifica en su ficha.",
+          "plain": "Nombre comercial de un modelo publicado en Colombia; el ajuste se verifica en su ficha.",
           "source": "https://www.g-star.com.co/",
           "scope": "Página de inicio",
           "checked": "2026-12-17"
@@ -276,9 +276,9 @@ const catalog = {
         {
           "term": "Tapered",
           "type": "Silueta",
-          "plain": "Pierna que tiende a estrecharse hacia el tobillo; figura en la navegación por calce.",
+          "plain": "Pierna que tiende a estrecharse hacia el tobillo; figura en la navegación por ajuste.",
           "source": "https://www.g-star.com.co/",
-          "scope": "Menú de calces",
+          "scope": "Menú de siluetas",
           "checked": "2026-12-17"
         },
         {
