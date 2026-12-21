@@ -8,11 +8,11 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from urllib.robotparser import RobotFileParser
+from .reglas_robots import Robots
 from zoneinfo import ZoneInfo
 from .importar_catalogo import normalizar_lote, dominio, CONFIG
 
-UA = "Trama-DE+Lab/0.2 (https://somosdemas.com/)"
+UA = "Trama-DE-Lab/0.3 (https://somosdemas.com/)"
 MAX_BYTES = 5 * 1024 * 1024
 MAX_PAGES = 10
 
@@ -127,19 +127,14 @@ def cosecha_autorizada(config, marca, fetch=descargar, espera=time.sleep):
         parsed = urlsplit(url)
         if parsed.scheme != "https" or parsed.netloc != base.netloc or parsed.fragment or parsed.username or parsed.password:
             raise ValueError("URL aprobada fuera del origen HTTPS")
-    robots = RobotFileParser()
-    # Fallar cerrado si robots.txt no puede leerse, no es texto válido o prohíbe el acceso.
-    robot_text = fetch(origen + "/robots.txt").decode("utf-8")
-    if not any(line.lower().startswith("user-agent:") for line in robot_text.splitlines()):
-        raise ValueError("robots.txt sin reglas reconocibles; revisar fuente")
-    robots.parse(robot_text.splitlines())
-    if not all(robots.can_fetch(UA, url) for url in urls):
+    robots = Robots(fetch(origen + "/robots.txt").decode("utf-8"))
+    if not all(robots.permite(url) for url in urls):
         raise ValueError("robots.txt no permite la consulta")
-    espera(max(2, robots.crawl_delay(UA) or 0))
+    espera(robots.delay)
     payloads = []
     for url in urls:
         payloads.append(json.loads(fetch(url)))
-        espera(max(2, robots.crawl_delay(UA) or 0))
+        espera(robots.delay)
     return payloads
 
 def main():

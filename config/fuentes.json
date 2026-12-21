@@ -12,11 +12,33 @@
       "terminos_url": "https://www.chevignon.com.co/terminos-condiciones",
       "revision": "Condiciones de uso con restricciones de reproducción o uso comercial; confirmar alcance antes de automatizar y publicar.",
       "piloto_vtex": {
-        "estado": "candidato; endpoint de tienda no verificado",
+        "estado": "señales VTEX en índice y robots, API de producto no probada",
         "mercado_moneda_confirmados": null,
         "permiso_ref": null,
         "automatizacion_autorizada": false,
         "urls_aprobadas": []
+      },
+      "auditoria_mapas": {
+        "fecha": "2026-12-21",
+        "robots": "https://www.chevignon.com.co/robots.txt",
+        "indice": "https://www.chevignon.com.co/sitemap.xml",
+        "mapas_producto": [
+          {
+            "url": "https://www.chevignon.com.co/sitemap/product-0.xml",
+            "entradas": 1000
+          },
+          {
+            "url": "https://www.chevignon.com.co/sitemap/product-1.xml",
+            "entradas": 1000
+          },
+          {
+            "url": "https://www.chevignon.com.co/sitemap/product-2.xml",
+            "entradas": 615
+          }
+        ],
+        "entradas_totales": 2615,
+        "referencias_unicas_verificadas": false,
+        "uso_comercial_autorizado": false
       }
     },
     {
@@ -29,11 +51,29 @@
       "terminos_url": "https://www.americanino.com/terminos-condiciones",
       "revision": "Condiciones de uso con restricciones de reproducción o uso comercial; confirmar alcance antes de automatizar y publicar.",
       "piloto_vtex": {
-        "estado": "candidato; endpoint de tienda no verificado",
+        "estado": "señales VTEX en índice y robots, API de producto no probada",
         "mercado_moneda_confirmados": null,
         "permiso_ref": null,
         "automatizacion_autorizada": false,
         "urls_aprobadas": []
+      },
+      "auditoria_mapas": {
+        "fecha": "2026-12-21",
+        "robots": "https://www.americanino.com/robots.txt",
+        "indice": "https://www.americanino.com/sitemap.xml",
+        "mapas_producto": [
+          {
+            "url": "https://www.americanino.com/sitemap/product-0.xml",
+            "entradas": 1000
+          },
+          {
+            "url": "https://www.americanino.com/sitemap/product-1.xml",
+            "entradas": 699
+          }
+        ],
+        "entradas_totales": 1699,
+        "referencias_unicas_verificadas": false,
+        "uso_comercial_autorizado": false
       }
     },
     {
@@ -89,11 +129,33 @@
       "terminos_url": "https://www.velez.com.co/legal",
       "revision": "Condiciones de uso con restricciones de reproducción o uso comercial; confirmar alcance antes de automatizar y publicar.",
       "piloto_vtex": {
-        "estado": "candidato; endpoint de tienda no verificado",
+        "estado": "señales VTEX en índice y robots, API de producto no probada",
         "mercado_moneda_confirmados": null,
         "permiso_ref": null,
         "automatizacion_autorizada": false,
         "urls_aprobadas": []
+      },
+      "auditoria_mapas": {
+        "fecha": "2026-12-21",
+        "robots": "https://www.velez.com.co/robots.txt",
+        "indice": "https://www.velez.com.co/sitemap.xml",
+        "mapas_producto": [
+          {
+            "url": "https://www.velez.com.co/sitemap/product-0.xml",
+            "entradas": 1000
+          },
+          {
+            "url": "https://www.velez.com.co/sitemap/product-1.xml",
+            "entradas": 1000
+          },
+          {
+            "url": "https://www.velez.com.co/sitemap/product-2.xml",
+            "entradas": 217
+          }
+        ],
+        "entradas_totales": 2217,
+        "referencias_unicas_verificadas": false,
+        "uso_comercial_autorizado": false
       }
     },
     {
@@ -110,6 +172,13 @@
         "permiso_ref": null,
         "automatizacion_autorizada": false,
         "urls_aprobadas": []
+      },
+      "auditoria_mapas": {
+        "fecha": "2026-12-21",
+        "robots": "https://www.levi.com.co/robots.txt",
+        "indice_declarado": "https://www.www.levi.com.co",
+        "estado": "índice de productos no comprobado",
+        "uso_comercial_autorizado": false
       }
     },
     {

@@ -75,3 +75,11 @@ python -m colector.catalogo_vtex Chevignon --archivo /tmp/exportacion-autorizada
 
 No activar automáticamente ni guardar lotes privados en Git. Las pruebas
 sintéticas no equivalen a comprobar el acceso real ni a una cosecha.
+
+### Descubrimiento por mapas XML
+
+Auditoría directa del 21 de diciembre: ocho mapas, 6.531 entradas de enlaces
+en Chevignon, Americanino y Vélez; no equivalen a referencias únicas ni oferta
+vigente. Ver [auditoría](docs/auditoria-catalogos.md).
+El módulo `python -m colector.mapas_catalogo MARCA archivo.xml` permite analizar XML
+obtenido con autorización registrada sin consultar fichas individuales ni publicar.

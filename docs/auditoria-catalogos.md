@@ -22,3 +22,19 @@ Antes de operar: registrar referencia no confidencial de permiso de importación
 El piloto limita la prueba de red a diez páginas previamente aprobadas, consulta robots.txt, espera entre peticiones y detiene la ejecución ante restricciones o errores de red. No tiene paginación automática ni pretende medir cobertura total. Probar con fixtures sintéticos; después, una muestra real bajo los permisos y comparar total por categoría con el catálogo visible. La meta inicial de 500 referencias por marca es orientativa, no un dato observado.
 
 Los lotes se escriben fuera del repositorio para revisión. No hay cambios en GitHub Actions, publicación, imagen de marca ni historial.
+
+## Comprobación directa de mapas XML (21 de diciembre de 2026)
+
+Conteo de elementos loc en los mapas XML de productos declarados por los índices; no se descargaron fichas individuales ni se almacenó la lista de URLs.
+
+| Marca | Índice | Conteos por mapa | Total |
+|---|---|---|---:|
+| Chevignon | [XML](https://www.chevignon.com.co/sitemap.xml) | 1000 + 1000 + 615 | 2615 |
+| Americanino | [XML](https://www.americanino.com/sitemap.xml) | 1000 + 699 | 1699 |
+| Vélez | [XML](https://www.velez.com.co/sitemap.xml) | 1000 + 1000 + 217 | 2217 |
+| Levi's | [robots.txt](https://www.levi.com.co/robots.txt) | Declara sitemap con doble www, no se verificó índice válido | sin dato |
+| Total | 8 mapas | | 6531 |
+
+Son entradas de enlaces; no representan referencias únicas, disponibilidad, ventas ni cobertura total. Las tres primeras tiendas presentan señales técnicas de VTEX en sus reglas e índices; sus API de productos no se han probado. Los robots.txt contienen restricciones de parámetros y otras rutas; una regla de rastreo no concede permiso comercial.
+
+El módulo colector.mapas_catalogo procesa XML autorizado local, separa índices y fichas de producto del resto, verifica origen, deduplica y cuenta enlaces. No consulta fichas ni publica. Se reforzó la evaluación de robots.txt del piloto para grupos repetidos, comodines, anclas y regla más específica; no es una implementación exhaustiva de RFC 9309. Autorizaciones, automatizaciones y sitio público permanecen sin cambios.
