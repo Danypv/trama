@@ -60,3 +60,18 @@ Ventana móvil de 15 días calendario en America/Bogota: día de ejecución más
 Chevignon y Vélez son las primeras fuentes candidatas. Sus condiciones restringen la reproducción de contenido; el registro incluye enlaces a esos términos. No se habilita un rastreador de catálogos sin aclarar automatización y reutilización. Los permisos se registran por marca, fuente y alcance antes de activar la importación. No se solicitan datos internos o privados de la empresa.
 
 El validador `python -m colector.importar_catalogo lote.json` verifica un lote JSON autorizado, mercado CO, moneda COP, dominio, referencia, variante, fecha, precios y composición. Acepta datos faltantes sin inventarlos, rechaza duplicados y observa la ventana de 15 días. Solo valida; no descarga ni publica. Se requiere una fuente autorizada registrada (`importacion_autorizada: true`) y una decisión separada para incorporar el lote al sitio. Ejemplo de contrato vacío en `config/lote_catalogo.json`. No subir lotes de origen interno ni documentación confidencial al repositorio público.
+
+### Piloto de catálogos estructurados
+
+Ver [auditoría de diciembre de 2026](docs/auditoria-catalogos.md). El módulo
+`colector.catalogo_vtex` convierte respuestas compatibles con VTEX en lotes
+validados sin publicar. Permite lectura de archivos autorizados y modo de red
+solo con origen, páginas y permisos explícitos registrados. Ejemplo de uso
+tras registrar autorización, con la fecha efectiva de la observación:
+
+```bash
+python -m colector.catalogo_vtex Chevignon --archivo /tmp/exportacion-autorizada.json --fecha AAAA-MM-DD --salida /tmp/lote-revisable.json
+```
+
+No activar automáticamente ni guardar lotes privados en Git. Las pruebas
+sintéticas no equivalen a comprobar el acceso real ni a una cosecha.

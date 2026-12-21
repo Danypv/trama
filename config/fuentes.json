@@ -6,19 +6,35 @@
       "marca": "Chevignon",
       "grupo_operador": "Grupo Uribe",
       "url": "https://www.chevignon.com.co/",
-      "estado": "pendiente de aclarar autorización de automatización y reutilización pública",
+      "estado": "piloto pendiente de permiso y verificación técnica",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
       "importacion_autorizada": false,
       "terminos_url": "https://www.chevignon.com.co/terminos-condiciones",
-      "revision": "Los términos restringen la reproducción y el uso comercial del contenido. No activar extracción masiva sin aclarar permiso y reglas técnicas."
+      "revision": "Condiciones de uso con restricciones de reproducción o uso comercial; confirmar alcance antes de automatizar y publicar.",
+      "piloto_vtex": {
+        "estado": "candidato; endpoint de tienda no verificado",
+        "mercado_moneda_confirmados": null,
+        "permiso_ref": null,
+        "automatizacion_autorizada": false,
+        "urls_aprobadas": []
+      }
     },
     {
       "marca": "Americanino",
       "grupo_operador": "Grupo Uribe",
-      "estado": "pendiente de revisión",
+      "estado": "piloto pendiente de permiso y verificación técnica",
       "url": "https://www.americanino.com/",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.americanino.com/terminos-condiciones",
+      "revision": "Condiciones de uso con restricciones de reproducción o uso comercial; confirmar alcance antes de automatizar y publicar.",
+      "piloto_vtex": {
+        "estado": "candidato; endpoint de tienda no verificado",
+        "mercado_moneda_confirmados": null,
+        "permiso_ref": null,
+        "automatizacion_autorizada": false,
+        "urls_aprobadas": []
+      }
     },
     {
       "marca": "Mango",
@@ -67,18 +83,34 @@
     {
       "marca": "Vélez",
       "url": "https://www.velez.com.co/",
-      "estado": "pendiente de aclarar autorización de automatización y reutilización pública",
+      "estado": "piloto pendiente de permiso y verificación técnica",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
       "importacion_autorizada": false,
-      "terminos_url": "https://www.velez.com.co/institucional/terminos-y-condiciones",
-      "revision": "Los términos restringen la reproducción y el uso comercial del contenido. No activar extracción masiva sin aclarar permiso y reglas técnicas."
+      "terminos_url": "https://www.velez.com.co/legal",
+      "revision": "Condiciones de uso con restricciones de reproducción o uso comercial; confirmar alcance antes de automatizar y publicar.",
+      "piloto_vtex": {
+        "estado": "candidato; endpoint de tienda no verificado",
+        "mercado_moneda_confirmados": null,
+        "permiso_ref": null,
+        "automatizacion_autorizada": false,
+        "urls_aprobadas": []
+      }
     },
     {
       "marca": "Levi's",
       "url": "https://www.levi.com.co/",
-      "estado": "pendiente de autorización técnica",
+      "estado": "piloto pendiente de permiso y verificación técnica",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.levi.com.co/acerca-de/terminos-condiciones",
+      "revision": "Condiciones de uso con restricciones de reproducción o uso comercial; confirmar alcance antes de automatizar y publicar.",
+      "piloto_vtex": {
+        "estado": "candidato; endpoint de tienda no verificado",
+        "mercado_moneda_confirmados": null,
+        "permiso_ref": null,
+        "automatizacion_autorizada": false,
+        "urls_aprobadas": []
+      }
     },
     {
       "marca": "Diesel",
