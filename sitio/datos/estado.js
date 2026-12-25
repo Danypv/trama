@@ -56,6 +56,11 @@ const TRAMA = {
   "trm": {
     "registros": [
       {
+        "valor": "3386.6",
+        "vigenciadesde": "2026-12-25",
+        "vigenciahasta": "2026-12-28"
+      },
+      {
         "valor": "3450.9",
         "vigenciadesde": "2026-12-24",
         "vigenciahasta": "2026-12-24"
@@ -104,14 +109,9 @@ const TRAMA = {
         "valor": "3530.93",
         "vigenciadesde": "2026-12-11",
         "vigenciahasta": "2026-12-11"
-      },
-      {
-        "valor": "3486.37",
-        "vigenciadesde": "2026-12-10",
-        "vigenciahasta": "2026-12-10"
       }
     ],
-    "consultado": "2026-12-24T21:44:19-05:00",
+    "consultado": "2026-12-25T13:56:25-05:00",
     "fuente": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3",
     "unidad": "COP/USD",
     "ultima_valida": {
@@ -122,13 +122,13 @@ const TRAMA = {
     "ultima_valida_vencida": false
   },
   "ultimo_intento": {
-    "fecha": "2026-12-24T21:44:19-05:00",
+    "fecha": "2026-12-25T13:56:25-05:00",
     "estado": "correcto"
   },
   "retencion": {
     "dias": 15,
-    "desde": "2026-12-10",
-    "hasta": "2026-12-24",
+    "desde": "2026-12-11",
+    "hasta": "2026-12-25",
     "zona": "America/Bogota"
   }
 };
