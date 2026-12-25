@@ -111,18 +111,18 @@
         "vigenciahasta": "2026-12-10"
       }
     ],
-    "consultado": "2026-12-24T14:10:00-05:00",
+    "consultado": "2026-12-24T21:44:19-05:00",
     "fuente": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3",
     "unidad": "COP/USD",
     "ultima_valida": {
-      "valor": "3450.9",
-      "vigenciadesde": "2026-12-24",
-      "vigenciahasta": "2026-12-24"
+      "valor": "3386.6",
+      "vigenciadesde": "2026-12-25",
+      "vigenciahasta": "2026-12-28"
     },
     "ultima_valida_vencida": false
   },
   "ultimo_intento": {
-    "fecha": "2026-12-24T14:10:00-05:00",
+    "fecha": "2026-12-24T21:44:19-05:00",
     "estado": "correcto"
   },
   "retencion": {
