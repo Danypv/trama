@@ -26,3 +26,59 @@ Ejemplos de enlaces para verificación manual:
 - [Levi's 04511-5989](https://www.levi.com.co/511-slim-jeans-levis-para-hombre-slim-234204-1/p)
 
 El dominio, la moneda y los datos de cada ficha deben volver a comprobarse en una observación efectiva. La muestra documental no aumenta el contador de productos de TRAMA.
+
+
+## Primera meta operativa: 150 referencias
+
+La meta intermedia se reparte en 50 referencias distintas por marca, con precio
+positivo observado en una fuente autorizada. La meta de 900 permanece como
+horizonte posterior. Variantes de color o talla no multiplican referencias; un
+exceso de una marca no compensa el déficit de otra.
+
+El coordinador `python -m colector.piloto_150` comprueba las tres marcas y
+emite un informe de preparación sin acceso a red. Para diagnosticar la muestra
+documental de uso privado (no incluir el CSV en Git):
+
+```sh
+python -m colector.piloto_150 --documental /ruta/privada/cosecha.csv
+```
+
+Un CSV de observaciones indexadas solo alimenta el contador documental, sujeto
+a la ventana de 15 días (antigüedad conservadora de la copia y de la consulta).
+No se transforma en observaciones operativas ni en un catálogo publicable.
+
+### Ejecutar una cosecha
+
+Con autorización documentada por marca, preparar un manifiesto privado JSON
+con las claves exactas de las marcas y un feed reciente por marca, por ejemplo:
+
+```json
+{
+  "Chevignon": {"formato":"csv","archivo":"/ruta/privada/chevignon.csv","fecha":"AAAA-MM-DD"}
+}
+```
+
+La fecha es la de observación efectiva del feed. Usar el contrato del
+importador de feeds, no el CSV documental. Las fuentes sin feed y con
+automatización VTEX expresamente autorizada pueden consultarse con `--red`.
+Las páginas VTEX deben estar aprobadas en la configuración; se consulta
+robots.txt y se respetan sus reglas. La extracción no usa mecanismos de
+evasión. No activar opciones en ausencia del soporte de autorización.
+
+```sh
+python -m colector.piloto_150 --manifiesto /ruta/privada/manifiesto.json --red --salida /ruta/privada/ejecucion-nueva
+```
+
+La salida debe ser un directorio nuevo, externo al repositorio. Incluye
+lotes por marca e informe agregado. El informe muestra estados de bloqueo,
+faltantes, fuentes autorizadas, referencias y variantes; no contiene precios
+ni archivos de origen. Un fallo por marca no impide procesar las demás.
+La ejecución no publica ni reemplaza datos activos. Una vez habilitadas las
+fuentes, este comando se puede programar en un entorno privado con un
+directorio nuevo por ejecución y los feeds actualizados. No almacenar lotes
+privados en artefactos, logs ni commits de este repositorio público.
+
+Estado 29-dic-2026: 49 referencias documentales (50 fichas de variantes)
+en el CSV privado; ninguna de ellas se ha comprobado como referencia operativa
+del nuevo colector. La verificación de fuente y autorizaciones es el paso
+pendiente antes de activar la cosecha recurrente.

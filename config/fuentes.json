@@ -570,6 +570,8 @@
       "Vélez"
     ],
     "estado": "preparacion; sin fuente automatizada autorizada",
-    "regla": "No incorporar otras marcas ni desactivar controles de acceso y reutilización. Comparar categorías y siluetas análogas. Las metas no son datos observados."
+    "regla": "No incorporar otras marcas ni desactivar controles de acceso y reutilización. Comparar categorías y siluetas análogas. Las metas no son datos observados.",
+    "meta_inmediata_referencias_por_marca": 50,
+    "meta_inmediata_total": 150
   }
 }
