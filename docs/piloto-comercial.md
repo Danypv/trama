@@ -114,3 +114,26 @@ por antigüedad o incompletitud; la base privada acumuló 88 fichas de variantes
 85 referencias únicas (25 Chevignon, 35 Americanino, 25 Levi's).
 El estado operativo directo permanece bloqueado: no se ha confirmado ningún
 feed o endpoint autorizado, y no se han publicado estos datos.
+
+## Seguimiento semanal de precios indexados
+
+La cosecha documental del 29-dic-2026 alcanzó **155 referencias únicas**:
+50 Chevignon, 50 Americanino y 55 Levi's (161 variantes). Los datos se
+conservan en el espacio privado, no en el repositorio. Ninguna referencia
+ha sido confirmada en tiempo real por un feed o endpoint autorizado.
+
+Para renovar una base documental, usar `actualizar_indice` en lugar de
+`indice_web` (el último conserva los duplicados anteriores por diseño):
+
+```sh
+python -m colector.actualizar_indice --base /privado/base.csv --evidencia /privado/evidencia.json --salida /privado/corriente.csv --informe /privado/cambios.json
+```
+
+El comparador identifica por marca, referencia y variante, exige misma URL y
+solo renueva cuando los intervalos de fechas de indexación no se solapan.
+No interpreta una copia antigua como una observación nueva; elimina del
+conjunto activo las fichas cuya fecha conservadora de indexación supera 14
+días de antigüedad. Si dos fichas nuevas son contradictorias, no sustituye
+el registro previo. No confunde un cambio de precio indexado con un cambio
+vigente confirmado en tienda. El proceso necesita evidencia reciente del
+proveedor externo en cada ejecución; no crea acceso a las API de las marcas.
