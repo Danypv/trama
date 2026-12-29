@@ -99,3 +99,32 @@ Sin salida solo presenta cobertura. Los precios de CSV son enteros COP sin separ
 ### Piloto concentrado
 
 [Protocolo del piloto](docs/piloto-comercial.md): Chevignon, Levi's y Americanino; meta orientativa de 900 referencias. Vélez y el resto permanecen en espera; los importadores respetan este límite sin alterar las autorizaciones existentes. No hay nuevos productos publicados.
+
+
+## Seguimiento de cortes privados y sincronización de carpeta
+
+El buscador admite dos archivos CSV fechados: la base
+`TRAMA_cosecha_155_referencias_2026-12-29.csv` y los siguientes
+`TRAMA_seguimiento_semanal_AAAA-MM-DD.csv`. Los nombres son el corte,
+no la fecha de la observación de cada ficha. El Observatorio muestra
+días entre cortes, cambios en COP y %, y variantes sin renovación,
+no comparables, nuevas, ausentes o vencidas. Ausencia no equivale a
+retiro de inventario. La comparación exige la misma marca, referencia,
+variante y URL, y un intervalo de evidencia inequívocamente posterior.
+No calcula una variación si el precio no fue verificado con evidencia nueva.
+
+En navegadores compatibles con File System Access, «Vincular carpeta
+privada» solicita permiso de lectura para una carpeta dedicada a TRAMA.
+Revisa cada minuto los dos CSV fechados más recientes mientras la
+pestaña permanece abierta; no transmite archivos, no escribe en el
+dispositivo y no conserva permisos ni datos al recargar la página.
+Sin esta API (incluidos navegadores móviles no compatibles), seleccionar
+dos CSV manualmente da la misma comparación. La automatización semanal
+debe depositar los archivos en esa carpeta mediante un canal privado:
+la Library de ChatGPT no se conecta al navegador por sí sola.
+No se cambia la rama datos, no se habilitan importaciones de las marcas
+y no se publican los registros privados.
+
+Pruebas: `node --test pruebas/*.test.js` (datos sintéticos);
+`TRAMA_CSV_PRIVADO=/ruta/privada.csv node --test pruebas/*.test.js`
+para verificar también la cosecha inicial.

@@ -1,5 +1,6 @@
 const publicData=TRAMA.productos;
 let data=publicData, localMode=false, selected=new Set(data.length>=2?[0,1]:[]), loadToken=0;
+let weekly=null, directory=null, poll=null, loading=false, lastSignature='', lastCut='', currentText=null, previousText=null, currentCut='', previousCut='', lastDay='';
 const colors={"Algodón":"#344c65","Poliéster":"#ffd629","Elastano":"#999","Algodón reciclado":"#6b8198","Algodón orgánico":"#486579","Poliéster reciclado":"#dbab31","Lino":"#a7997c","Lyocell":"#87a1ae","Viscosa":"#a0a7b5"};
 const el=x=>document.getElementById(x), esc=TramaCatalogoLocal.escapeHtml;
 const fmt=x=>x==null?"Sin dato":"$"+x.toLocaleString("es-CO");
@@ -20,7 +21,7 @@ function compare(){
  const items=[...selected].map(i=>data[i]).filter(Boolean);
  el('status').textContent=items.length+' fichas seleccionadas';el('compare').hidden=items.length<2;
  const materialKeys=[...new Set(items.flatMap(p=>Object.keys(p.materials||{})))];
- const rows=[['Referencia',p=>esc(p.ref)],['Variante',p=>esc(p.variant||'Sin dato')],['Categoría',p=>esc(p.category||'Sin dato')],['Color',p=>esc(p.color||'Sin dato')],['Precio observado',p=>fmt(p.price)],['Precio base',p=>fmt(p.original)],['Estado del precio',p=>esc(p.priceStatus||'Observación de muestra')],['Fecha de consulta',p=>esc(p.date)],['Antigüedad del índice',p=>esc(p.indexAge||'Sin dato')],['Silueta declarada',p=>esc(p.fit||'Sin dato')],['En palabras sencillas',p=>esc(TramaVocabulario.fitLabel(p.fit)||'Sin dato')],['Tiro',p=>esc(p.rise||'Sin dato')],...materialKeys.map(k=>[k,p=>p.materials[k]!==undefined?p.materials[k]+' %':'Sin dato']),['Fuente',p=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(p.url)+'">Ficha oficial</a>']];
+ const rows=[['Referencia',p=>esc(p.ref)],['Variante',p=>esc(p.variant||'Sin dato')],['Categoría',p=>esc(p.category||'Sin dato')],['Color',p=>esc(p.color||'Sin dato')],['Precio observado',p=>fmt(p.price)],['Precio base',p=>fmt(p.original)],['Variación entre cortes',p=>{const row=weekly?.rows.find(r=>TramaSeguimiento.key(r)===TramaSeguimiento.key(p));return row&&row.delta!==null?esc(deltaLabel(row)):row?esc(TramaSeguimiento.statuses[row.status]):'Sin comparación';}],['Estado del precio',p=>esc(p.priceStatus||'Observación de muestra')],['Fecha de consulta',p=>esc(p.date)],['Antigüedad del índice',p=>esc(p.indexAge||'Sin dato')],['Silueta declarada',p=>esc(p.fit||'Sin dato')],['En palabras sencillas',p=>esc(TramaVocabulario.fitLabel(p.fit)||'Sin dato')],['Tiro',p=>esc(p.rise||'Sin dato')],...materialKeys.map(k=>[k,p=>p.materials[k]!==undefined?p.materials[k]+' %':'Sin dato']),['Fuente',p=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(p.url)+'">Ficha oficial</a>']];
  el('table').innerHTML='<table><thead><tr><th>Característica</th>'+items.map(p=>'<th>'+esc(p.brand)+'<br>'+esc(p.ref)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([name,fn])=>'<tr><td>'+esc(name)+'</td>'+items.map(p=>'<td>'+fn(p)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 function setOptions(id,label,values,display=x=>x){
@@ -45,20 +46,84 @@ function refreshCatalog(){
  render();
 }
 function localStatus(msg,error=false){el('local-status').textContent=msg;el('local-status').dataset.error=String(error);}
-el('local-file').addEventListener('change',async event=>{
- const file=event.target.files?.[0];if(!file)return;
- const token=++loadToken;localStatus('Validando archivo…');
+function deltaLabel(r){return r.delta===null?'—':(r.delta>0?'+':r.delta<0?'−':'')+fmt(Math.abs(r.delta))+' ('+(r.pct>0?'+':'')+r.pct.toLocaleString('es-CO',{maximumFractionDigits:1})+' %)';}
+function renderWeekly(){
+ el('weekly-panel').hidden=!localMode||!weekly;
+ if(!weekly){el('weekly-rows').innerHTML='';el('weekly-metrics').innerHTML='';return;}
+ el('weekly-period').textContent=weekly.previousDate+' → '+weekly.currentDate+' · '+weekly.gap+' días entre cortes · '+weekly.comparable+' variantes con evidencia renovada comparable.';
+ const labels=TramaSeguimiento.statuses;
+ el('weekly-metrics').innerHTML=Object.entries(weekly.counts).map(([k,n])=>'<div class="metric"><strong>'+n+'</strong><p>'+esc(labels[k])+'</p></div>').join('');
+ const rows=weekly.rows.filter(r=>(!el('weekly-brand').value||r.brand===el('weekly-brand').value)&&(!el('weekly-status').value||r.status===el('weekly-status').value));
+ el('weekly-count').textContent=rows.length+' de '+weekly.rows.length+' variantes';
+ el('weekly-rows').innerHTML=rows.map(r=>'<tr><td><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.ref)+'</a><small>'+esc(r.brand)+' · '+esc(r.variant)+'</small></td><td>'+fmt(r.previous)+'<small>'+esc(r.previousDate||'')+'</small></td><td>'+fmt(r.current)+'<small>'+esc(r.currentDate||'')+'</small></td><td class="'+(r.status==='bajo'?'weekly-down':r.status==='subio'?'weekly-up':'')+'">'+esc(deltaLabel(r))+'</td><td>'+esc(labels[r.status])+'</td></tr>').join('');
+}
+setOptions('weekly-status','Todas las variaciones',Object.keys(TramaSeguimiento.statuses),k=>TramaSeguimiento.statuses[k]);
+['weekly-brand','weekly-status'].forEach(id=>el(id).addEventListener('input',renderWeekly));
+function stopDirectory(){if(poll!==null){clearInterval(poll);poll=null;}directory=null;lastSignature='';lastCut='';loading=false;el('local-stop').hidden=true;el('local-directory').hidden=typeof globalThis.showDirectoryPicker!=='function';}
+function applyCrops(text,cut,older,olderCut){
+ const result=TramaCatalogoLocal.parse(text);
+ if(cut)TramaCatalogoLocal.parse(text,cut);
+ let comparison=null,warning='';
+ if(older&&olderCut&&cut){
+   // A bad baseline should not discard a validated current catalogue.
+   try{comparison=TramaSeguimiento.compare(older,text,olderCut,cut);}catch(e){warning=' Sin comparación: '+e.message;}
+ }
+ currentText=text;currentCut=cut;previousText=older;previousCut=olderCut;lastDay=TramaCatalogoLocal.todayBogota();
+ data=result.products;localMode=true;weekly=comparison;selected.clear();
+ el('local-clear').disabled=false;refreshCatalog();renderWeekly();
+ localStatus(result.references+' referencias únicas · '+result.variants+' fichas · '+result.brands+' marcas'+(result.expired?' · '+result.expired+' fichas vencidas excluidas':'')+(cut?' · Corte '+cut:'')+'. '+(directory?'Carpeta vinculada; comprobación cada minuto mientras esta pestaña siga abierta.':'Los datos no salen de esta pestaña.')+warning);
+}
+async function readFile(file){if(file.size>TramaCatalogoLocal.MAX)throw Error('El archivo supera 5 MB.');return file.text();}
+async function loadFiles(files,{fromDirectory=false}={}){
+ const token=++loadToken;
  try{
-   if(file.size>TramaCatalogoLocal.MAX)throw Error('El archivo supera 5 MB.');
-   const result=TramaCatalogoLocal.parse(await file.text());
+   const cuts=TramaSeguimiento.choose(files);
+   if(files.length>1&&!fromDirectory&&cuts.length!==2)throw Error('Selecciona dos CSV con fechas de corte distintas y nombres TRAMA_seguimiento_semanal_AAAA-MM-DD.csv o el nombre de la cosecha inicial.');
+   if(!cuts.length&&fromDirectory)throw Error('No hay archivos de seguimiento con nombres válidos en la carpeta.');
+   const current=cuts[0]||{date:'',file:files[0]},prev=cuts[1];
+   if(fromDirectory&&lastCut&&current.date<lastCut)throw Error('Falta el corte más reciente; no se sustituye por un corte anterior.');
+   const nowText=await readFile(current.file),oldText=prev?await readFile(prev.file):null;
    if(token!==loadToken)return;
-   data=result.products;localMode=true;selected.clear();
-   el('local-clear').disabled=false;refreshCatalog();
-   localStatus(result.references+' referencias únicas · '+result.variants+' fichas · '+result.brands+' marcas'+(result.expired?' · '+result.expired+' fichas vencidas excluidas':'')+'. Los datos no salen de esta pestaña.');
+   const signature=JSON.stringify([current.date,nowText,prev?.date||'',oldText,TramaCatalogoLocal.todayBogota()]);
+   if(fromDirectory&&signature===lastSignature)return;
+   applyCrops(nowText,current.date,oldText,prev?.date||'');
+   if(fromDirectory){lastSignature=signature;lastCut=current.date;}
  }catch(error){if(token===loadToken)localStatus('No se cargó el archivo. '+error.message+' Se conserva el catálogo anterior.',true);}
- finally{if(token===loadToken)event.target.value='';}
+}
+el('local-file').addEventListener('change',async event=>{
+ const files=Array.from(event.target.files||[]);if(!files.length)return;
+ stopDirectory();localStatus('Validando archivo…');
+ // Inicia un nuevo corte si se eligieron dos archivos; un CSV individual sigue disponible.
+ await loadFiles(files);event.target.value='';
 });
-el('local-clear').onclick=()=>{loadToken++;data=publicData;localMode=false;selected=new Set(data.length>=2?[0,1]:[]);el('local-file').value='';el('local-clear').disabled=true;refreshCatalog();localStatus('Se retiró la cosecha privada de esta pestaña.');};
+async function scanDirectory(){
+ if(!directory||loading)return;const handle=directory;loading=true;
+ try{
+   const entries=[];let n=0;
+   for await(const [name,item] of handle.entries()){
+     if(++n>1000)throw Error('La carpeta contiene más de 1000 elementos. Usa una carpeta dedicada a TRAMA.');
+     if(item.kind==='file'&&TramaSeguimiento.dateOf(name))entries.push({name,item});
+   }
+   const cuts=TramaSeguimiento.choose(entries);
+   const files=await Promise.all(cuts.map(c=>c.file.item.getFile()));
+   if(handle!==directory)return;
+   await loadFiles(files,{fromDirectory:true});
+ }catch(e){if(handle===directory)localStatus('No se pudo revisar la carpeta. '+e.message+' Se conserva el catálogo anterior.',true);}
+ finally{if(handle===directory)loading=false;}
+}
+el('local-directory').hidden=typeof globalThis.showDirectoryPicker!=='function';
+el('sync-help').textContent=el('local-directory').hidden?'Este navegador no permite vincular carpetas. Selecciona dos CSV fechados para ver las variaciones.':'Vincula una carpeta de solo lectura con los CSV fechados. Se revisa cada minuto mientras mantienes TRAMA abierto.';
+el('local-directory').onclick=async()=>{
+ try{
+   const handle=await globalThis.showDirectoryPicker({mode:'read'});
+   ++loadToken;stopDirectory();directory=handle;el('local-stop').hidden=false;el('local-directory').hidden=true;
+   await scanDirectory();if(directory===handle)poll=setInterval(scanDirectory,60000);
+ }catch(e){if(e.name!=='AbortError')localStatus('No se vinculó la carpeta: '+e.message,true);}
+};
+el('local-stop').onclick=()=>{++loadToken;stopDirectory();localStatus('Carpeta desvinculada; los datos cargados siguen en esta pestaña.');};
+el('local-clear').onclick=()=>{loadToken++;stopDirectory();currentText=null;previousText=null;currentCut='';previousCut='';weekly=null;data=publicData;localMode=false;selected=new Set(data.length>=2?[0,1]:[]);el('local-file').value='';el('local-clear').disabled=true;refreshCatalog();renderWeekly();localStatus('Se retiró la cosecha privada de esta pestaña.');};
+// Una pestaña abierta durante varios días tampoco conserva precios vencidos como activos.
+if(typeof setInterval==='function')setInterval(()=>{if(localMode&&currentText&&lastDay!==TramaCatalogoLocal.todayBogota())try{applyCrops(currentText,currentCut,previousText,previousCut);}catch(e){localStatus('No se pudo renovar la ventana de antigüedad: '+e.message,true);}},60000);
 ['q','brand','material','silhouette','sort'].forEach(id=>el(id).addEventListener('input',render));el('reset').onclick=()=>{resetFilters();render()};
 el('export').onclick=()=>{
  const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';
@@ -67,4 +132,5 @@ el('export').onclick=()=>{
 };
 function tab(t){['explorar','observatorio','vocabulario','metodo'].forEach(id=>el(id).hidden=id!==t);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t)})}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);document.querySelector('main').scrollIntoView({behavior:'smooth'})});el('herocta').onclick=()=>{tab('explorar');el('q').focus();document.querySelector('main').scrollIntoView({behavior:'smooth'})};
 const indicador=TRAMA.trm?.ultima_valida||TRAMA.trm?.registros?.[0];el('economia').innerHTML=indicador?'<h3>TRM · COP por dólar</h3><div class="price">'+Number(indicador.valor).toLocaleString('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:2})+'</div><p>Vigencia desde '+indicador.vigenciadesde.slice(0,10)+' hasta '+indicador.vigenciahasta.slice(0,10)+'</p>'+(TRAMA.trm.ultima_valida_vencida?'<p class="notice">Dato vencido, conservado como referencia.</p>':'')+'<p class="muted">Última consulta válida: '+TRAMA.trm.consultado+'</p><a href="https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3" target="_blank" rel="noopener">Fuente: Superintendencia Financiera</a>':'<h3>TRM</h3><p>Sin observación automática válida todavía.</p><a href="https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3" target="_blank" rel="noopener">Consultar fuente oficial</a>';function renderGlossary(){const q=TramaVocabulario.normalize(el('term-q').value);const list=TramaVocabulario.terms.filter(t=>TramaVocabulario.normalize([t.term,t.plain,t.definition,...t.aliases].join(' ')).includes(q));const groups=[...new Set(list.map(t=>t.group))];el('glossary-cards').innerHTML=groups.map(g=>'<section class="glossary-group"><h3>'+g+'</h3><div class="glossary-grid">'+list.filter(t=>t.group===g).map(t=>'<article class="glossary-card"><h4>'+t.term+'</h4><strong>'+t.plain+'</strong><p>'+t.definition+'</p></article>').join('')+'</div></section>').join('')||'<p>No encontramos ese término.</p>';}el('term-q').addEventListener('input',renderGlossary);el('glossary-link').onclick=()=>{tab('vocabulario');document.querySelector('main').scrollIntoView({behavior:'smooth'});};renderGlossary();refreshCatalog();tab('explorar');
+
 
