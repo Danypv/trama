@@ -36,13 +36,13 @@
   const fitKey = value => {const t=fitTerm(value);return t? t.term : String(value??'').trim();};
   const contains=(haystack,needle)=>(' '+haystack+' ').includes(' '+needle+' ');
   const categoryAliases=[
-    ['camiseta','camisetas','t shirt','playera'],['chaqueta','chaquetas','jacket'],['zapato','zapatos','calzado']
+    ['camiseta','camisetas','t shirt','playera'],['camisa','camisas'],['polo','polos'],['chaqueta','chaquetas','jacket'],['zapato','zapatos','calzado']
   ];
   const productIndex=p=>{
     const names=normalize([p.name,p.category,p.description,p.concept,p.collection].filter(Boolean).join(' '));
     const fit=fitTerm(p.fit);
     const materials=Object.entries(p.materials||{}).filter(([,v])=>Number(v)>0).map(([k])=>k);
-    const keys=[p.name,p.brand,p.ref,p.fit,p.rise,p.category,p.description,p.concept,p.collection,...materials];
+    const keys=[p.name,p.brand,p.ref,p.fit,p.rise,p.category,p.description,p.concept,p.collection,p.variant,p.color,p.gender,...materials];
     if(fit)keys.push('silueta ajuste',fit.term,fit.plain,...fit.aliases);
     if(['jean','jeans','vaquero','vaqueros'].some(a=>contains(names,a)))keys.push('jean jeans vaquero vaqueros pantalon pantalones mezclilla denim');
     if(contains(names,'denim')||contains(names,'mezclilla'))keys.push('denim mezclilla');

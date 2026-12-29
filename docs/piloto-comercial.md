@@ -137,3 +137,23 @@ días de antigüedad. Si dos fichas nuevas son contradictorias, no sustituye
 el registro previo. No confunde un cambio de precio indexado con un cambio
 vigente confirmado en tienda. El proceso necesita evidencia reciente del
 proveedor externo en cada ejecución; no crea acceso a las API de las marcas.
+
+## Consulta privada en el comparador
+
+El buscador incorpora un selector de archivos CSV de cosecha documental
+en «Consultar una cosecha privada». Cada archivo se lee en memoria de la
+pestaña con File API, sin envío al servidor, persistencia local ni
+publicación. Los precios se rotulan como indexados, con la fecha de consulta
+y antigüedad de la copia; se excluyen fichas fuera de la ventana de 15 días.
+El importador valida esquema, mercado, dominios, referencias y variantes,
+precios, composición y duplicados. Una carga incompatible conserva el
+catálogo anterior. «Volver a la muestra pública» retira los registros de la
+pestaña. Al cerrar/recargar, se debe seleccionar de nuevo el CSV. El archivo
+de la tarea semanal se carga de la misma forma; la automatización privada
+no publica datos ni alimenta directamente GitHub Pages.
+
+Pruebas sintéticas: `node --test pruebas/catalogo-local.test.js pruebas/buscador-local.test.js`.
+Para comprobar el archivo real sin incluirlo en Git, establecer
+`TRAMA_CSV_PRIVADO` con la ruta externa de la cosecha inicial de 155
+referencias. Esta prueba valida los datos y la lógica de interfaz con un DOM
+simulado; la prueba de navegador responsive se realiza separadamente.
