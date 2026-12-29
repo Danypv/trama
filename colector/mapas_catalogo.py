@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
-from .importar_catalogo import CONFIG
+from .importar_catalogo import CONFIG, verificar_alcance_piloto
 
 NS="{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
@@ -68,6 +68,7 @@ def main():
     args=p.parse_args()
     try:
         cfg=json.loads(CONFIG.read_text(encoding="utf8"))
+        verificar_alcance_piloto(cfg, args.marca)
         fuente=next(x for x in cfg["catalogos"] if x["marca"]==args.marca)
         if fuente.get("importacion_autorizada") is not True:
             raise ValueError("Requiere autorización de importación registrada")

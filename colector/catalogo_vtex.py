@@ -10,13 +10,14 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from .reglas_robots import Robots
 from zoneinfo import ZoneInfo
-from .importar_catalogo import normalizar_lote, dominio, CONFIG
+from .importar_catalogo import normalizar_lote, dominio, CONFIG, verificar_alcance_piloto
 
 UA = "Trama-DE-Lab/0.3 (https://somosdemas.com/)"
 MAX_BYTES = 5 * 1024 * 1024
 MAX_PAGES = 10
 
 def fuente_aprobada(config, marca):
+    verificar_alcance_piloto(config, marca)
     f = next((x for x in config["catalogos"] if x["marca"] == marca), None)
     a = (f or {}).get("piloto_vtex", {})
     if not f or f.get("importacion_autorizada") is not True or a.get("mercado_moneda_confirmados") != "CO/COP" or not a.get("permiso_ref"):

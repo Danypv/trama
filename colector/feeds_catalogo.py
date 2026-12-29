@@ -11,12 +11,13 @@ from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
-from .importar_catalogo import CONFIG, CAMPOS, OBLIGATORIOS, normalizar_lote
+from .importar_catalogo import CONFIG, CAMPOS, OBLIGATORIOS, normalizar_lote, verificar_alcance_piloto
 
 MAX_BYTES=25*1024*1024
 G="{http://base.google.com/ns/1.0}"
 
 def permiso(config,marca,formato):
+    verificar_alcance_piloto(config, marca)
     f=next((f for f in config["catalogos"] if f["marca"]==marca),None)
     a=(f or {}).get("feed_autorizado",{})
     if not f or f.get("importacion_autorizada") is not True or formato not in a.get("formatos",[]) or not a.get("permiso_ref") or a.get("mercado_moneda")!="CO/COP" or a.get("alcance_publicacion")!="campos_publicos_autorizados":

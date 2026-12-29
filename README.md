@@ -95,3 +95,7 @@ python -m colector.feeds_catalogo Chevignon /tmp/catalogo.xml --formato rss --fe
 ```
 
 Sin salida solo presenta cobertura. Los precios de CSV son enteros COP sin separadores; los materiales son JSON de porcentajes. La fecha debe corresponder a la observación real. RSS admite el formato Merchant RSS 2.0; se omiten fotos, descripciones y campos ajenos al contrato. El lote no se publica y debe permanecer fuera del repositorio. Los datos reales requieren permiso explícito; no guardar credenciales ni exportaciones privadas.
+
+### Piloto concentrado
+
+[Protocolo del piloto](docs/piloto-comercial.md): Chevignon, Levi's y Americanino; meta orientativa de 900 referencias. Vélez y el resto permanecen en espera; los importadores respetan este límite sin alterar las autorizaciones existentes. No hay nuevos productos publicados.

@@ -51,7 +51,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "activa_para_revision"
     },
     {
       "marca": "Americanino",
@@ -98,7 +99,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "activa_para_revision"
     },
     {
       "marca": "Mango",
@@ -119,7 +121,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Naf Naf",
@@ -140,7 +143,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Esprit",
@@ -161,7 +165,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "G-Star RAW",
@@ -182,7 +187,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "American Eagle",
@@ -202,7 +208,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Rifle",
@@ -222,7 +229,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Vélez",
@@ -272,7 +280,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "segunda_etapa"
     },
     {
       "marca": "Levi's",
@@ -307,7 +316,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "activa_para_revision"
     },
     {
       "marca": "Diesel",
@@ -326,7 +336,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Zara",
@@ -345,7 +356,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Tennis",
@@ -364,7 +376,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Studio F",
@@ -383,7 +396,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Superdry",
@@ -402,7 +416,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     },
     {
       "marca": "Whitman",
@@ -421,7 +436,8 @@
         "permiso_ref": null,
         "mercado_moneda": null,
         "alcance_publicacion": null
-      }
+      },
+      "prioridad_piloto": "en_espera"
     }
   ],
   "multimarcas": [
@@ -532,5 +548,28 @@
     "catalogos": "cuando se activen, conservar catálogo vigente y observaciones fechadas de los últimos 15 días; no acumular capturas brutas ni imágenes ajenas",
     "informes": "un único informe semanal publicado, reemplazado con el siguiente",
     "git": "la purga afecta datos activos, no elimina commits ni garantiza eliminación física de objetos Git"
+  },
+  "piloto_comercial": {
+    "fecha": "2026-12-29",
+    "marcas": [
+      "Chevignon",
+      "Levi's",
+      "Americanino"
+    ],
+    "meta_referencias_por_marca": 300,
+    "meta_total": 900,
+    "categorias_prioritarias": [
+      "Jeans",
+      "Camisas",
+      "Polos",
+      "Camisetas",
+      "Pantalones",
+      "Chaquetas"
+    ],
+    "segunda_etapa": [
+      "Vélez"
+    ],
+    "estado": "preparacion; sin fuente automatizada autorizada",
+    "regla": "No incorporar otras marcas ni desactivar controles de acceso y reutilización. Comparar categorías y siluetas análogas. Las metas no son datos observados."
   }
 }

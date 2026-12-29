@@ -34,12 +34,18 @@ def dominio(url):
         raise ValueError("La fuente requiere una URL HTTPS pública y sin credenciales")
     return p.hostname.lower().removeprefix("www.")
 
+def verificar_alcance_piloto(config, marca):
+    piloto = config.get("piloto_comercial")
+    if piloto is not None and marca not in piloto.get("marcas", []):
+        raise ValueError("Marca fuera del piloto comercial activo")
+
 def normalizar_lote(lote, config, hoy=None):
     hoy=hoy or dt.datetime.now(ZoneInfo("America/Bogota")).date()
     corte=hoy-dt.timedelta(days=14)
     if not isinstance(lote,dict) or lote.get("mercado")!="CO" or lote.get("version")!=1:
         raise ValueError("Formato o mercado no válido")
     marca=texto(lote.get("marca"),"marca",True)
+    verificar_alcance_piloto(config, marca)
     fuente=next((b for b in config["catalogos"] if b["marca"]==marca),None)
     if not fuente or fuente.get("importacion_autorizada") is not True:
         raise ValueError("Fuente sin autorización de importación y reutilización pública registrada")
