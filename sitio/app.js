@@ -1,5 +1,6 @@
 const publicData=TRAMA.productos;
 let data=publicData, localMode=false, selected=new Set(data.length>=2?[0,1]:[]), loadToken=0;
+let driveConnection=null,driveActive=false;
 let weekly=null, directory=null, poll=null, loading=false, lastSignature='', lastCut='', currentText=null, previousText=null, currentCut='', previousCut='', lastDay='';
 const colors={"Algodón":"#344c65","Poliéster":"#ffd629","Elastano":"#999","Algodón reciclado":"#6b8198","Algodón orgánico":"#486579","Poliéster reciclado":"#dbab31","Lino":"#a7997c","Lyocell":"#87a1ae","Viscosa":"#a0a7b5"};
 const el=x=>document.getElementById(x), esc=TramaCatalogoLocal.escapeHtml;
@@ -92,7 +93,7 @@ async function loadFiles(files,{fromDirectory=false}={}){
 }
 el('local-file').addEventListener('change',async event=>{
  const files=Array.from(event.target.files||[]);if(!files.length)return;
- stopDirectory();localStatus('Validando archivo…');
+ driveConnection?.stop();stopDirectory();localStatus('Validando archivo…');
  // Inicia un nuevo corte si se eligieron dos archivos; un CSV individual sigue disponible.
  await loadFiles(files);event.target.value='';
 });
@@ -116,12 +117,21 @@ el('sync-help').textContent=el('local-directory').hidden?'Este navegador no perm
 el('local-directory').onclick=async()=>{
  try{
    const handle=await globalThis.showDirectoryPicker({mode:'read'});
-   ++loadToken;stopDirectory();directory=handle;el('local-stop').hidden=false;el('local-directory').hidden=true;
+   ++loadToken;driveConnection?.stop();stopDirectory();directory=handle;el('local-stop').hidden=false;el('local-directory').hidden=true;
    await scanDirectory();if(directory===handle)poll=setInterval(scanDirectory,60000);
  }catch(e){if(e.name!=='AbortError')localStatus('No se vinculó la carpeta: '+e.message,true);}
 };
 el('local-stop').onclick=()=>{++loadToken;stopDirectory();localStatus('Carpeta desvinculada; los datos cargados siguen en esta pestaña.');};
-el('local-clear').onclick=()=>{loadToken++;stopDirectory();currentText=null;previousText=null;currentCut='';previousCut='';weekly=null;data=publicData;localMode=false;selected=new Set(data.length>=2?[0,1]:[]);el('local-file').value='';el('local-clear').disabled=true;refreshCatalog();renderWeekly();localStatus('Se retiró la cosecha privada de esta pestaña.');};
+el('local-clear').onclick=()=>{loadToken++;driveConnection?.stop();stopDirectory();currentText=null;previousText=null;currentCut='';previousCut='';weekly=null;data=publicData;localMode=false;selected=new Set(data.length>=2?[0,1]:[]);el('local-file').value='';el('local-clear').disabled=true;refreshCatalog();renderWeekly();localStatus('Se retiró la cosecha privada de esta pestaña.');};
+if(typeof TramaDriveSync!=='undefined'){
+ driveConnection=TramaDriveSync.connect({
+   catalog:TramaCatalogoLocal,
+   apply:bundle=>{++loadToken;stopDirectory();const p=bundle.previous;applyCrops(bundle.current.csv,bundle.current.date,p?.csv||null,p?.date||'');},
+   clear:()=>el('local-clear').onclick(),
+   onActive:active=>{driveActive=active;},
+   status:(message,error=false)=>{el('drive-status').textContent=message;el('drive-status').dataset.error=String(error);}
+ });
+}
 // Una pestaña abierta durante varios días tampoco conserva precios vencidos como activos.
 if(typeof setInterval==='function')setInterval(()=>{if(localMode&&currentText&&lastDay!==TramaCatalogoLocal.todayBogota())try{applyCrops(currentText,currentCut,previousText,previousCut);}catch(e){localStatus('No se pudo renovar la ventana de antigüedad: '+e.message,true);}},60000);
 ['q','brand','material','silhouette','sort'].forEach(id=>el(id).addEventListener('input',render));el('reset').onclick=()=>{resetFilters();render()};

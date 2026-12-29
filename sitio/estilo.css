@@ -47,3 +47,10 @@
 .weekly-table a{font-weight:700;text-underline-offset:3px}
 .weekly-table .weekly-down{color:#27653b;font-weight:700}.weekly-table .weekly-up{color:#912720;font-weight:700}
 @media(max-width:560px){.local-sync-actions button{width:100%}.weekly-controls{display:grid;grid-template-columns:1fr}}
+.drive-private{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.drive-private h3{font-size:16px;margin:0 0 6px}.drive-private p{font-size:13px;color:var(--muted);margin:8px 0}
+.drive-private details{margin-top:12px}.drive-private details summary{padding:8px 0;font-size:13px}
+.drive-config-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+.drive-config-fields .field:first-child{grid-column:1/-1}.drive-config-fields .field input{width:100%;min-width:0;font-size:16px}
+.drive-private .status[data-error="true"]{color:#912720;font-weight:700}
+@media(max-width:560px){.drive-config-fields{grid-template-columns:1fr}.drive-config-fields .field:first-child{grid-column:auto}}

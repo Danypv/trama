@@ -128,3 +128,27 @@ y no se publican los registros privados.
 Pruebas: `node --test pruebas/*.test.js` (datos sintéticos);
 `TRAMA_CSV_PRIVADO=/ruta/privada.csv node --test pruebas/*.test.js`
 para verificar también la cosecha inicial.
+
+## Sincronización privada de Google Drive (piloto)
+
+La opción «Conectar Google Drive» usa Google Identity Services y el
+Selector de Google con el alcance por archivo `drive.file`. El selector
+solo admite archivos JSON y el código solo lee el archivo elegido llamado
+`TRAMA_catalogo_privado.json`. No solicita acceso a toda la unidad ni
+publica registros; no guarda tokens ni precios. La configuración pública
+del cliente OAuth y el ID del archivo se recuerdan localmente, y pueden
+olvidarse. Una vez autorizada, la pestaña consulta Drive cada cinco minutos;
+al vencer la sesión, se debe volver a conectar. La primera conexión requiere
+un proyecto de Google Cloud sin facturación, APIs Drive y Picker habilitadas,
+cliente OAuth web con origen `https://somosdemas.com`, número del proyecto y
+clave de API restringida a Picker/Drive y a `https://somosdemas.com/*` y
+`https://docs.google.com/*`. La clave de API del navegador no es un secreto
+OAuth. No utilizar contraseñas, tokens ni secretos de cliente.
+
+El JSON privado contiene `format: trama-sync-v1`, `current: {date,csv}` y
+`previous: null | {date,csv}`. Para preparar un nuevo corte:
+`node colector/preparar_sync_drive.js anterior.json nuevo.csv AAAA-MM-DD salida.json`.
+Escribe solo un archivo nuevo fuera del repositorio. La tarea semanal
+actualiza el mismo ID de Drive después de validar el paquete, verificando
+la identidad, privacidad y checksum de los bytes. Las cifras del índice
+no son precios en vivo; las fichas sin evidencia reciente vencen a los 15 días.
