@@ -82,3 +82,35 @@ Estado 29-dic-2026: 49 referencias documentales (50 fichas de variantes)
 en el CSV privado; ninguna de ellas se ha comprobado como referencia operativa
 del nuevo colector. La verificación de fuente y autorizaciones es el paso
 pendiente antes de activar la cosecha recurrente.
+
+## Vía documental mediante índice web
+
+El adaptador `colector.indice_web` procesa evidencias de fichas obtenidas por
+un proveedor de búsqueda web (no realiza consultas a las tiendas ni elude
+controles). El proveedor externo debe obtener las fichas con sus mecanismos
+permitidos. Se limita a los tres dominios oficiales y excluye copias de edad
+desconocida o superior a una semana, fichas sin referencia o precio principal,
+género no confirmado y dominios no permitidos. Distingue polos, camisetas,
+camisas, jeans y chaquetas. No convierte un precio indexado en vigente.
+
+Entrada privada JSON: objetos con `url`, `age` (por ejemplo `today`,
+`yesterday`, `last week`, `3 days ago`), `h` (título visible),
+`p` (línea de precio principal), `ref` (referencia visible),
+`mat` y `col` (opcionales). Las confirmaciones explícitas
+`genero_confirmado`, `fit_confirmado` y `sleeve_confirmed` solo se
+pueden aportar cuando la ficha las sustenta. No se guardan imágenes ni
+descripciones promocionales. La evidencia se obtiene de un índice externo:
+GitHub Actions no tiene acceso al proveedor de búsqueda utilizado durante
+la sesión de investigación.
+
+```sh
+python -m colector.indice_web /privado/evidencia.json --base /privado/base.csv --salida /privado/nueva.csv
+python -m colector.piloto_150 --documental /privado/nueva.csv
+```
+
+La primera cosecha por lotes del índice (29-dic-2026) evaluó 51 fichas
+recuperadas de 54 URL candidatas nuevas, aceptó 38 variantes y rechazó 13
+por antigüedad o incompletitud; la base privada acumuló 88 fichas de variantes,
+85 referencias únicas (25 Chevignon, 35 Americanino, 25 Levi's).
+El estado operativo directo permanece bloqueado: no se ha confirmado ningún
+feed o endpoint autorizado, y no se han publicado estos datos.
