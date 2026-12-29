@@ -83,3 +83,15 @@ en Chevignon, Americanino y Vélez; no equivalen a referencias únicas ni oferta
 vigente. Ver [auditoría](docs/auditoria-catalogos.md).
 El módulo `python -m colector.mapas_catalogo MARCA archivo.xml` permite analizar XML
 obtenido con autorización registrada sin consultar fichas individuales ni publicar.
+
+### Ingesta alternativa de feeds autorizados (29-dic-2026)
+
+Ver [inventario de 16 marcas](docs/auditoria-catalogos.md) y [plantilla CSV](config/plantilla_feed.csv).
+Después de confirmar permiso, formato, mercado CO/COP y alcance autorizado en la configuración:
+
+```bash
+python -m colector.feeds_catalogo Chevignon /tmp/catalogo.csv --formato csv --fecha AAAA-MM-DD
+python -m colector.feeds_catalogo Chevignon /tmp/catalogo.xml --formato rss --fecha AAAA-MM-DD --salida /tmp/lote-revisable.json
+```
+
+Sin salida solo presenta cobertura. Los precios de CSV son enteros COP sin separadores; los materiales son JSON de porcentajes. La fecha debe corresponder a la observación real. RSS admite el formato Merchant RSS 2.0; se omiten fotos, descripciones y campos ajenos al contrato. El lote no se publica y debe permanecer fuera del repositorio. Los datos reales requieren permiso explícito; no guardar credenciales ni exportaciones privadas.

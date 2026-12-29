@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/fuentes.json"
-CAMPOS = {"brand","ref","name","category","fit","rise","price","original","materials","url","date","channel","variant","currency","availability","concept","collection"}
+CAMPOS = {"brand","ref","name","category","fit","rise","price","original","materials","url","date","channel","variant","currency","availability","concept","collection","color","size","gender"}
 OBLIGATORIOS = {"brand","ref","name","category","url","date","channel","currency"}
 
 def texto(value, field, required=False):

@@ -39,6 +39,18 @@
         "entradas_totales": 2615,
         "referencias_unicas_verificadas": false,
         "uso_comercial_autorizado": false
+      },
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "XML verificado el 21-dic: 2615 enlaces",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
       }
     },
     {
@@ -74,6 +86,18 @@
         "entradas_totales": 1699,
         "referencias_unicas_verificadas": false,
         "uso_comercial_autorizado": false
+      },
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "XML verificado el 21-dic: 1699 enlaces",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
       }
     },
     {
@@ -82,7 +106,20 @@
       "estado": "pendiente de revisión",
       "url": "https://shop.mango.com/co/es",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://shop.mango.com/co/es/terms-and-conditions",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Tienda CO y condiciones de venta identificadas",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Naf Naf",
@@ -90,7 +127,20 @@
       "estado": "pendiente de revisión",
       "url": "https://www.nafnaf.com.co/",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.nafnaf.com.co/terminos-condiciones",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "robots declara http://www.nafnaf.com.co/sitemap.xml; índice no verificado",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Esprit",
@@ -98,7 +148,20 @@
       "estado": "pendiente de revisión",
       "url": "https://www.esprit.com.co/",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.esprit.com.co/pages/terminos-condiciones?category=promociones",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Canal colombiano confirmado; condiciones generales y feed pendientes",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "G-Star RAW",
@@ -106,19 +169,60 @@
       "estado": "pendiente de revisión",
       "url": "https://www.g-star.com.co/",
       "conceptos": "selección editorial con fuente; cosecha pendiente",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.g-star.com.co/pages/terminos-condiciones",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Términos señalan uso personal/no comercial",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "American Eagle",
       "grupo_operador": "Grupo Uribe",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "url": "https://www.ae.com.co/",
+      "terminos_url": "https://www.ae.com.co/terminos",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Tienda oficial CO y términos identificados",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Rifle",
       "grupo_operador": "Grupo Uribe",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "url": "https://www.rifle.com.co/",
+      "terminos_url": "https://www.rifle.com.co/terminos-y-condiciones",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Tienda oficial CO y términos identificados",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Vélez",
@@ -156,6 +260,18 @@
         "entradas_totales": 2217,
         "referencias_unicas_verificadas": false,
         "uso_comercial_autorizado": false
+      },
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "XML verificado el 21-dic: 2217 enlaces",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
       }
     },
     {
@@ -179,39 +295,133 @@
         "indice_declarado": "https://www.www.levi.com.co",
         "estado": "índice de productos no comprobado",
         "uso_comercial_autorizado": false
+      },
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "robots observado 21-dic: índice no confirmado",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
       }
     },
     {
       "marca": "Diesel",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "url": "https://co.diesel.com/",
+      "terminos_url": "https://co.diesel.com/terminos-y-condiciones",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Tienda oficial CO y disposiciones de propiedad intelectual identificadas",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Zara",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "url": "https://www.zara.com/co/",
+      "terminos_url": "https://static.zara.net/static/pdfs/CO/terms-and-conditions/terms-and-conditions-es_CO-20260928.pdf",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Condiciones CO identificadas en PDF; feed pendiente",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Tennis",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "url": "https://www.tennis.com.co/",
+      "terminos_url": "https://www.tennis.com.co/tyc",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Tienda CO y términos identificados",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Studio F",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "url": "https://www.studiof.com.co/",
+      "terminos_url": "https://www.studiof.com.co/politicas",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Políticas comerciales identificadas; condiciones de reutilización pendientes",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Superdry",
       "url": "https://www.superdry.com.co/",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://www.superdry.com.co/terminos-y-condiciones",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Tienda CO y condiciones de compra identificadas",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     },
     {
       "marca": "Whitman",
       "url": "https://whitmanstore.com.co/",
       "estado": "pendiente de revisión",
-      "importacion_autorizada": false
+      "importacion_autorizada": false,
+      "terminos_url": "https://whitmanstore.com.co/pages/terminos-y-condiciones",
+      "auditoria_fuente": {
+        "fecha": "2026-12-29",
+        "alcance": "identificación documental; no equivale a autorización",
+        "observacion": "Tienda CO y términos comerciales identificados",
+        "feed_confirmado": false
+      },
+      "feed_autorizado": {
+        "formatos": [],
+        "permiso_ref": null,
+        "mercado_moneda": null,
+        "alcance_publicacion": null
+      }
     }
   ],
   "multimarcas": [
