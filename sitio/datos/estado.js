@@ -106,18 +106,18 @@ const TRAMA = {
         "vigenciahasta": "2026-12-15"
       }
     ],
-    "consultado": "2026-12-29T15:23:20-05:00",
+    "consultado": "2026-12-29T21:56:57-05:00",
     "fuente": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3",
     "unidad": "COP/USD",
     "ultima_valida": {
-      "valor": "3406.91",
-      "vigenciadesde": "2026-12-29",
-      "vigenciahasta": "2026-12-29"
+      "valor": "3419.64",
+      "vigenciadesde": "2026-12-30",
+      "vigenciahasta": "2026-12-30"
     },
     "ultima_valida_vencida": false
   },
   "ultimo_intento": {
-    "fecha": "2026-12-29T15:23:20-05:00",
+    "fecha": "2026-12-29T21:56:57-05:00",
     "estado": "correcto"
   },
   "retencion": {
