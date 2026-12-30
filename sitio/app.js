@@ -1,7 +1,6 @@
-const publicData=TRAMA.productos;
-let data=publicData, localMode=false, selected=new Set(data.length>=2?[0,1]:[]), loadToken=0;
+let data=[], localMode=false, selected=new Set();
 let driveConnection=null,driveActive=false;
-let weekly=null, directory=null, poll=null, loading=false, lastSignature='', lastCut='', currentText=null, previousText=null, currentCut='', previousCut='', lastDay='';
+let weekly=null;
 const colors={"Algodón":"#344c65","Poliéster":"#ffd629","Elastano":"#999","Algodón reciclado":"#6b8198","Algodón orgánico":"#486579","Poliéster reciclado":"#dbab31","Lino":"#a7997c","Lyocell":"#87a1ae","Viscosa":"#a0a7b5"};
 const el=x=>document.getElementById(x), esc=TramaCatalogoLocal.escapeHtml;
 const fmt=x=>x==null?"Sin dato":"$"+x.toLocaleString("es-CO");
@@ -40,9 +39,8 @@ function refreshCatalog(){
  el('metric-references').textContent=TramaCatalogoLocal.unique(data);
  el('metric-brands').textContent=new Set(data.map(p=>p.brand)).size;
  el('metric-variants').textContent=data.length;
- el('catalog-notice').textContent=localMode?'Cosecha privada en esta pestaña. Precios indexados, no confirmados en vivo; observaciones dentro de la ventana de 15 días.':'Muestra inicial de fichas públicas. Los precios reflejan la fecha de observación y no necesariamente el valor actual. No se ha activado la cosecha de catálogos.';
- el('observatorio-notice').textContent=localMode?'Cosecha privada, no representativa del mercado. La fecha de consulta y la antigüedad del índice se conservan por ficha.':'Muestra inicial, no representativa del mercado. El alcance y la actualización de cada fuente se indican por separado.';
- el('export').textContent=localMode?'Exportar cosecha activa CSV':'Exportar muestra CSV';
+ el('catalog-notice').textContent=localMode?'Cosecha privada en esta pestaña. Precios indexados, no confirmados en vivo; observaciones dentro de la ventana de 15 días.':'Acceso reservado a usuarios autorizados.';
+ el('observatorio-notice').textContent=localMode?'Cosecha privada, no representativa del mercado. La fecha de consulta y la antigüedad del índice se conservan por ficha.':'Acceso reservado a usuarios autorizados.';
  el('obs').innerHTML=data.map(p=>'<strong>'+esc(p.brand)+' · '+esc(p.ref)+'</strong>'+composition(p)+'<a href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Fuente original</a><hr style="border:0;border-top:1px solid #ddd;margin:18px 0">').join('');
  render();
 }
@@ -50,7 +48,7 @@ function localStatus(msg,error=false){el('local-status').textContent=msg;el('loc
 function deltaLabel(r){return r.delta===null?'—':(r.delta>0?'+':r.delta<0?'−':'')+fmt(Math.abs(r.delta))+' ('+(r.pct>0?'+':'')+r.pct.toLocaleString('es-CO',{maximumFractionDigits:1})+' %)';}
 function renderWeekly(){
  el('weekly-panel').hidden=!localMode||!weekly;
- if(!weekly){el('weekly-rows').innerHTML='';el('weekly-metrics').innerHTML='';return;}
+ if(!weekly){['weekly-rows','weekly-metrics'].forEach(id=>el(id).innerHTML='');['weekly-period','weekly-count'].forEach(id=>el(id).textContent='');return;}
  el('weekly-period').textContent=weekly.previousDate+' → '+weekly.currentDate+' · '+weekly.gap+' días entre cortes · '+weekly.comparable+' variantes con evidencia renovada comparable.';
  const labels=TramaSeguimiento.statuses;
  el('weekly-metrics').innerHTML=Object.entries(weekly.counts).map(([k,n])=>'<div class="metric"><strong>'+n+'</strong><p>'+esc(labels[k])+'</p></div>').join('');
@@ -60,87 +58,42 @@ function renderWeekly(){
 }
 setOptions('weekly-status','Todas las variaciones',Object.keys(TramaSeguimiento.statuses),k=>TramaSeguimiento.statuses[k]);
 ['weekly-brand','weekly-status'].forEach(id=>el(id).addEventListener('input',renderWeekly));
-function stopDirectory(){if(poll!==null){clearInterval(poll);poll=null;}directory=null;lastSignature='';lastCut='';loading=false;el('local-stop').hidden=true;el('local-directory').hidden=typeof globalThis.showDirectoryPicker!=='function';}
 function applyCrops(text,cut,older,olderCut){
  const result=TramaCatalogoLocal.parse(text);
  if(cut)TramaCatalogoLocal.parse(text,cut);
  let comparison=null,warning='';
- if(older&&olderCut&&cut){
-   // A bad baseline should not discard a validated current catalogue.
-   try{comparison=TramaSeguimiento.compare(older,text,olderCut,cut);}catch(e){warning=' Sin comparación: '+e.message;}
- }
- currentText=text;currentCut=cut;previousText=older;previousCut=olderCut;lastDay=TramaCatalogoLocal.todayBogota();
+ if(older&&olderCut&&cut){try{comparison=TramaSeguimiento.compare(older,text,olderCut,cut);}catch(e){warning=' Sin comparación: '+e.message;}}
  data=result.products;localMode=true;weekly=comparison;selected.clear();
- el('local-clear').disabled=false;refreshCatalog();renderWeekly();
- localStatus(result.references+' referencias únicas · '+result.variants+' fichas · '+result.brands+' marcas'+(result.expired?' · '+result.expired+' fichas vencidas excluidas':'')+(cut?' · Corte '+cut:'')+'. '+(directory?'Carpeta vinculada; comprobación cada minuto mientras esta pestaña siga abierta.':'Los datos no salen de esta pestaña.')+warning);
+ refreshCatalog();renderWeekly();
+ localStatus(result.references+' referencias únicas · '+result.variants+' fichas · '+result.brands+' marcas'+(result.expired?' · '+result.expired+' fichas vencidas excluidas':'')+' · Corte '+cut+'.'+warning);
 }
-async function readFile(file){if(file.size>TramaCatalogoLocal.MAX)throw Error('El archivo supera 5 MB.');return file.text();}
-async function loadFiles(files,{fromDirectory=false}={}){
- const token=++loadToken;
- try{
-   const cuts=TramaSeguimiento.choose(files);
-   if(files.length>1&&!fromDirectory&&cuts.length!==2)throw Error('Selecciona dos CSV con fechas de corte distintas y nombres TRAMA_seguimiento_semanal_AAAA-MM-DD.csv o el nombre de la cosecha inicial.');
-   if(!cuts.length&&fromDirectory)throw Error('No hay archivos de seguimiento con nombres válidos en la carpeta.');
-   const current=cuts[0]||{date:'',file:files[0]},prev=cuts[1];
-   if(fromDirectory&&lastCut&&current.date<lastCut)throw Error('Falta el corte más reciente; no se sustituye por un corte anterior.');
-   const nowText=await readFile(current.file),oldText=prev?await readFile(prev.file):null;
-   if(token!==loadToken)return;
-   const signature=JSON.stringify([current.date,nowText,prev?.date||'',oldText,TramaCatalogoLocal.todayBogota()]);
-   if(fromDirectory&&signature===lastSignature)return;
-   applyCrops(nowText,current.date,oldText,prev?.date||'');
-   if(fromDirectory){lastSignature=signature;lastCut=current.date;}
- }catch(error){if(token===loadToken)localStatus('No se cargó el archivo. '+error.message+' Se conserva el catálogo anterior.',true);}
+function clearPrivate(){
+ data=[];weekly=null;localMode=false;selected.clear();refreshCatalog();renderWeekly();localStatus('');
+ el('cards').innerHTML='';el('table').innerHTML='';el('status').textContent='';
 }
-el('local-file').addEventListener('change',async event=>{
- const files=Array.from(event.target.files||[]);if(!files.length)return;
- driveConnection?.stop();stopDirectory();localStatus('Validando archivo…');
- // Inicia un nuevo corte si se eligieron dos archivos; un CSV individual sigue disponible.
- await loadFiles(files);event.target.value='';
-});
-async function scanDirectory(){
- if(!directory||loading)return;const handle=directory;loading=true;
- try{
-   const entries=[];let n=0;
-   for await(const [name,item] of handle.entries()){
-     if(++n>1000)throw Error('La carpeta contiene más de 1000 elementos. Usa una carpeta dedicada a TRAMA.');
-     if(item.kind==='file'&&TramaSeguimiento.dateOf(name))entries.push({name,item});
-   }
-   const cuts=TramaSeguimiento.choose(entries);
-   const files=await Promise.all(cuts.map(c=>c.file.item.getFile()));
-   if(handle!==directory)return;
-   await loadFiles(files,{fromDirectory:true});
- }catch(e){if(handle===directory)localStatus('No se pudo revisar la carpeta. '+e.message+' Se conserva el catálogo anterior.',true);}
- finally{if(handle===directory)loading=false;}
+function session(active){
+ const was=driveActive;driveActive=active;
+ el('public-nav').hidden=active;el('private-nav').hidden=!active;el('session-note').hidden=!active;
+ el('herocta').textContent=active?'Comparar productos':'Acceso privado a TRAMA';
+ if(active&&!was)tab('explorar');
+ if(!active){clearPrivate();tab('acceso');}
 }
-el('local-directory').hidden=typeof globalThis.showDirectoryPicker!=='function';
-el('sync-help').textContent=el('local-directory').hidden?'Este navegador no permite vincular carpetas. Selecciona dos CSV fechados para ver las variaciones.':'Vincula una carpeta de solo lectura con los CSV fechados. Se revisa cada minuto mientras mantienes TRAMA abierto.';
-el('local-directory').onclick=async()=>{
- try{
-   const handle=await globalThis.showDirectoryPicker({mode:'read'});
-   ++loadToken;driveConnection?.stop();stopDirectory();directory=handle;el('local-stop').hidden=false;el('local-directory').hidden=true;
-   await scanDirectory();if(directory===handle)poll=setInterval(scanDirectory,60000);
- }catch(e){if(e.name!=='AbortError')localStatus('No se vinculó la carpeta: '+e.message,true);}
-};
-el('local-stop').onclick=()=>{++loadToken;stopDirectory();localStatus('Carpeta desvinculada; los datos cargados siguen en esta pestaña.');};
-el('local-clear').onclick=()=>{loadToken++;driveConnection?.stop();stopDirectory();currentText=null;previousText=null;currentCut='';previousCut='';weekly=null;data=publicData;localMode=false;selected=new Set(data.length>=2?[0,1]:[]);el('local-file').value='';el('local-clear').disabled=true;refreshCatalog();renderWeekly();localStatus('Se retiró la cosecha privada de esta pestaña.');};
 if(typeof TramaDriveSync!=='undefined'){
  driveConnection=TramaDriveSync.connect({
    catalog:TramaCatalogoLocal,
-   apply:bundle=>{++loadToken;stopDirectory();const p=bundle.previous;applyCrops(bundle.current.csv,bundle.current.date,p?.csv||null,p?.date||'');},
-   clear:()=>el('local-clear').onclick(),
-   onActive:active=>{driveActive=active;},
-   status:(message,error=false)=>{el('drive-status').textContent=message;el('drive-status').dataset.error=String(error);}
+   apply:bundle=>{const p=bundle.previous;applyCrops(bundle.current.csv,bundle.current.date,p?.csv||null,p?.date||'');},
+   clear:clearPrivate,
+   onActive:session,
+   status:(message,error=false)=>{el('drive-status').textContent=message;el('drive-status').dataset.error=String(error);el('session-status').textContent=driveActive?message:'';}
  });
 }
-// Una pestaña abierta durante varios días tampoco conserva precios vencidos como activos.
-if(typeof setInterval==='function')setInterval(()=>{if(localMode&&currentText&&lastDay!==TramaCatalogoLocal.todayBogota())try{applyCrops(currentText,currentCut,previousText,previousCut);}catch(e){localStatus('No se pudo renovar la ventana de antigüedad: '+e.message,true);}},60000);
+el('session-close').onclick=()=>{driveConnection?.stop({clean:true});session(false);el('drive-status').textContent='Sesión cerrada. Los datos se retiraron de esta pestaña.';};
 ['q','brand','material','silhouette','sort'].forEach(id=>el(id).addEventListener('input',render));el('reset').onclick=()=>{resetFilters();render()};
-el('export').onclick=()=>{
- const quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';
- const csv=localMode?TramaCatalogoLocal.encode(data):[['marca','referencia','precio_observado_COP','precio_base_COP','algodon_pct','poliester_pct','elastano_pct','fecha_rastreo','fuente'],...data.map(p=>[p.brand,p.ref,p.price,p.original,p.materials.Algodón,p.materials.Poliéster,p.materials.Elastano,p.date,p.url])].map(r=>r.map(quote).join(',')).join('\n');
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download=localMode?'trama_cosecha_activa.csv':'trama_muestra.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-};
-function tab(t){['explorar','observatorio','vocabulario','metodo'].forEach(id=>el(id).hidden=id!==t);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t)})}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);document.querySelector('main').scrollIntoView({behavior:'smooth'})});el('herocta').onclick=()=>{tab('explorar');el('q').focus();document.querySelector('main').scrollIntoView({behavior:'smooth'})};
-const indicador=TRAMA.trm?.ultima_valida||TRAMA.trm?.registros?.[0];el('economia').innerHTML=indicador?'<h3>TRM · COP por dólar</h3><div class="price">'+Number(indicador.valor).toLocaleString('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:2})+'</div><p>Vigencia desde '+indicador.vigenciadesde.slice(0,10)+' hasta '+indicador.vigenciahasta.slice(0,10)+'</p>'+(TRAMA.trm.ultima_valida_vencida?'<p class="notice">Dato vencido, conservado como referencia.</p>':'')+'<p class="muted">Última consulta válida: '+TRAMA.trm.consultado+'</p><a href="https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3" target="_blank" rel="noopener">Fuente: Superintendencia Financiera</a>':'<h3>TRM</h3><p>Sin observación automática válida todavía.</p><a href="https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3" target="_blank" rel="noopener">Consultar fuente oficial</a>';function renderGlossary(){const q=TramaVocabulario.normalize(el('term-q').value);const list=TramaVocabulario.terms.filter(t=>TramaVocabulario.normalize([t.term,t.plain,t.definition,...t.aliases].join(' ')).includes(q));const groups=[...new Set(list.map(t=>t.group))];el('glossary-cards').innerHTML=groups.map(g=>'<section class="glossary-group"><h3>'+g+'</h3><div class="glossary-grid">'+list.filter(t=>t.group===g).map(t=>'<article class="glossary-card"><h4>'+t.term+'</h4><strong>'+t.plain+'</strong><p>'+t.definition+'</p></article>').join('')+'</div></section>').join('')||'<p>No encontramos ese término.</p>';}el('term-q').addEventListener('input',renderGlossary);el('glossary-link').onclick=()=>{tab('vocabulario');document.querySelector('main').scrollIntoView({behavior:'smooth'});};renderGlossary();refreshCatalog();tab('explorar');
+function tab(t){if(!driveActive&&['explorar','observatorio','vocabulario'].includes(t))t='acceso';if(driveActive&&t==='acceso')t='explorar';['acceso','explorar','observatorio','vocabulario','metodo'].forEach(id=>el(id).hidden=id!==t);document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);b.setAttribute('aria-pressed',b.dataset.tab===t)})}
+function scrollMain(){document.querySelector('main').scrollIntoView({behavior:'smooth'});}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);scrollMain()});
+el('herocta').onclick=()=>{tab(driveActive?'explorar':'acceso');el(driveActive?'q':'drive-connect').focus();scrollMain()};
+el('hero-metodo').onclick=()=>{tab('metodo');scrollMain()};
+const indicador=TRAMA.trm?.ultima_valida||TRAMA.trm?.registros?.[0];el('economia').innerHTML=indicador?'<h3>TRM · COP por dólar</h3><div class="price">'+Number(indicador.valor).toLocaleString('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:2})+'</div><p>Vigencia desde '+indicador.vigenciadesde.slice(0,10)+' hasta '+indicador.vigenciahasta.slice(0,10)+'</p>'+(TRAMA.trm.ultima_valida_vencida?'<p class="notice">Dato vencido, conservado como referencia.</p>':'')+'<p class="muted">Última consulta válida: '+TRAMA.trm.consultado+'</p><a href="https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3" target="_blank" rel="noopener">Fuente: Superintendencia Financiera</a>':'<h3>TRM</h3><p>Sin observación automática válida todavía.</p><a href="https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3" target="_blank" rel="noopener">Consultar fuente oficial</a>';function renderGlossary(){const q=TramaVocabulario.normalize(el('term-q').value);const list=TramaVocabulario.terms.filter(t=>TramaVocabulario.normalize([t.term,t.plain,t.definition,...t.aliases].join(' ')).includes(q));const groups=[...new Set(list.map(t=>t.group))];el('glossary-cards').innerHTML=groups.map(g=>'<section class="glossary-group"><h3>'+g+'</h3><div class="glossary-grid">'+list.filter(t=>t.group===g).map(t=>'<article class="glossary-card"><h4>'+t.term+'</h4><strong>'+t.plain+'</strong><p>'+t.definition+'</p></article>').join('')+'</div></section>').join('')||'<p>No encontramos ese término.</p>';}el('term-q').addEventListener('input',renderGlossary);el('glossary-link').onclick=()=>{tab('vocabulario');document.querySelector('main').scrollIntoView({behavior:'smooth'});};renderGlossary();session(false);
 
 

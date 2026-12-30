@@ -29,3 +29,7 @@ test('paquete real conserva 155 referencias y 161 variantes',{skip:!process.env.
  const b=sync.parseBundle(JSON.stringify({format:'trama-sync-v1',current:{date:'2026-12-29',csv:s},previous:null}),cat,'2026-12-29');
  const r=cat.parse(b.current.csv,'2026-12-29');assert.equal(r.references,155);assert.equal(r.variants,161);
 });
+test('el selector rechaza identificadores ajenos aunque el nombre coincida',async()=>{
+ assert.equal(await sync.approved('archivo-distinto-123456'),false);
+ assert.equal(await sync.approved(''),false);
+});

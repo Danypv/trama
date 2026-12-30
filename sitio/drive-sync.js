@@ -2,6 +2,8 @@
 (function(root){
  'use strict';
  const FILE='TRAMA_catalogo_privado.json', SCOPE='https://www.googleapis.com/auth/drive.file', MAX=12*1024*1024, STORAGE='trama.drive.config.v1';
+ const APPROVED_HASH='51aef8c50269755a9a60fd22a002717df3b4e5e818e4f6e4d9bf6be7268700f8';
+ async function approved(id){if(!/^[-\w]{10,200}$/.test(id)||!root.crypto?.subtle)return false;const bytes=await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')===APPROVED_HASH;}
  function validateConfig(c){
    if(!c||!/^[-\w]+\.apps\.googleusercontent\.com$/.test(c.clientId)||!/^\d{5,25}$/.test(c.projectNumber)||!/^AIza[-\w]{25,100}$/.test(c.apiKey))throw Error('Revisa el ID de cliente web, el número de proyecto y la clave de API restringida.');
    return {clientId:c.clientId,projectNumber:c.projectNumber,apiKey:c.apiKey};
@@ -15,16 +17,16 @@
    return {current,previous};
  }
  function connect({catalog,apply,status,clear,onActive}){
-   let token=null,expires=0,timer=null,busy=false,generation=0,signature='',lastCut='',ready=false,tokenClient=null,selectedId=null;
+   let token=null,expires=0,timer=null,expiryTimer=null,busy=false,generation=0,signature='',lastCut='',ready=false,tokenClient=null,selectedId=null;
    const el=id=>document.getElementById(id);
-   const configInputs=['drive-client','drive-project','drive-key'];
+   
    function readSettings(){try{return JSON.parse(root.localStorage.getItem(STORAGE)||'null');}catch{return null;}}
    function storeSettings(c,fileId){try{root.localStorage.setItem(STORAGE,JSON.stringify({...c,fileId:fileId||null}));}catch{}}
-   const saved=readSettings();if(saved){[saved.clientId,saved.projectNumber,saved.apiKey].forEach((v,i)=>el(configInputs[i]).value=v||'');selectedId=typeof saved.fileId==='string'?saved.fileId:null;}
+   const saved=readSettings();if(saved){el('drive-key').value=saved.apiKey||'';selectedId=typeof saved.fileId==='string'?saved.fileId:null;}
    function config(){return validateConfig({clientId:el('drive-client').value.trim(),projectNumber:el('drive-project').value.trim(),apiKey:el('drive-key').value.trim()});}
-   function stop({forget=false,clean=false}={}){
-     generation++;if(timer!==null){clearInterval(timer);timer=null;}token=null;expires=0;busy=false;signature='';lastCut='';el('drive-connect').textContent=ready?'Continuar con Google':'Conectar Google Drive';el('drive-disconnect').hidden=true;onActive(false);
-     if(forget){try{root.localStorage.removeItem(STORAGE);}catch{}selectedId=null;configInputs.forEach(id=>el(id).value='');}
+   function stop({forget=false,clean=true}={}){
+     generation++;if(timer!==null){clearInterval(timer);timer=null;}if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null;}token=null;expires=0;busy=false;signature='';lastCut='';el('drive-connect').textContent=ready?'Continuar con Google':'Conectar Google Drive';el('drive-disconnect').hidden=true;el('drive-pick').hidden=true;onActive(false);
+     if(forget){try{root.localStorage.removeItem(STORAGE);}catch{}selectedId=null;el('drive-key').value='';}
      if(clean)clear();
    }
    function script(src){return new Promise((resolve,reject)=>{const node=document.createElement('script');node.src=src;node.async=true;node.onload=resolve;node.onerror=()=>reject(Error('No se pudo cargar el servicio de Google.'));document.head.appendChild(node);});}
@@ -42,19 +44,21 @@
        const result=await root.fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error'});
        if(gen!==generation)return;
        if(result.status===401){stop();status('Sesión de Google vencida; vuelve a conectar Drive.');return;}
-       if(!result.ok)throw Error('Drive no permite consultar el archivo ('+result.status+').');
+       if(!result.ok){if([403,404].includes(result.status)){selectedId=null;storeSettings(config(),null);}throw Error('Drive no permite consultar el archivo ('+result.status+').');}
        const size=Number(result.headers.get('content-length'));if(size>MAX)throw Error('Archivo demasiado grande.');
        const text=await result.text();if(gen!==generation)return;
        const bundle=parseBundle(text,catalog);if(lastCut&&bundle.current.date<lastCut)throw Error('Drive devolvió un corte anterior. No se reemplaza el actual.');
        const sig=text+'|'+catalog.todayBogota();if(signature!==sig){apply(bundle);signature=sig;lastCut=bundle.current.date;}
        el('drive-disconnect').hidden=false;onActive(true);
        status('Drive privado conectado · corte '+bundle.current.date+' · revisión automática cada cinco minutos en esta pestaña.');
-     }catch(e){if(gen===generation)status(e.message+' Se conserva el último catálogo válido.',true);}
+     }catch(e){if(gen===generation){stop();status(e.message+' El acceso privado se cerró. Vuelve a conectar Google.',true);}}
      finally{if(gen===generation)busy=false;}
    }
-   function activate(c,id){
-     if(!/^[-\w]{10,200}$/.test(id))throw Error('Identificador de archivo no válido.');
-     selectedId=id;storeSettings(c,id);el('drive-disconnect').hidden=false;onActive(true);if(timer!==null)clearInterval(timer);timer=setInterval(refresh,300000);void refresh();
+   async function activate(c,id){
+     const gen=generation;
+     if(!await approved(id))throw Error('Este no es el archivo privado autorizado de TRAMA.');
+     if(gen!==generation||!token)return;
+     selectedId=id;storeSettings(c,id);if(timer!==null)clearInterval(timer);timer=setInterval(refresh,300000);await refresh();
    }
    function picker(c){
      const p=root.google.picker;
@@ -64,21 +68,23 @@
        if(gen!==generation)return;
        if(data.action!==p.Action.PICKED){if(data.action===p.Action.CANCEL)status('No se seleccionó ningún catálogo.');return;}
        const f=data.docs?.[0];if(!f||f.name!==FILE){status('Selecciona únicamente '+FILE+' dentro de tu carpeta privada TRAMA.',true);return;}
-       try{activate(c,f.id);}catch(e){status(e.message,true);}
+       activate(c,f.id).catch(e=>status(e.message,true));
      }).build().setVisible(true);
    }
    el('drive-connect').onclick=async()=>{
      try{
        const c=config();storeSettings(c,selectedId);
        if(!ready){el('drive-connect').disabled=true;status('Preparando la conexión segura con Google…');await prepare();el('drive-connect').textContent='Continuar con Google';status('Pulsa Continuar con Google para autorizar el archivo.');return;}
-       const gen=++generation;tokenClient=root.google.accounts.oauth2.initTokenClient({client_id:c.clientId,scope:SCOPE,include_granted_scopes:false,callback:r=>{
+       stop();const gen=++generation;tokenClient=root.google.accounts.oauth2.initTokenClient({client_id:c.clientId,scope:SCOPE,include_granted_scopes:false,callback:r=>{
          if(gen!==generation)return;
          if(r.error||!r.access_token||!root.google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE)){status('Google no autorizó el acceso al archivo.',true);return;}
          token=r.access_token;expires=Date.now()+Number(r.expires_in||3600)*1000-30000;
-         if(selectedId)activate(c,selectedId);else picker(c);
+         expiryTimer=setTimeout(()=>{if(gen===generation){stop();status('La sesión venció. Vuelve a entrar con Google.');}},Math.max(0,expires-Date.now()));
+         el('drive-pick').hidden=false;el('drive-disconnect').hidden=false;
+         if(selectedId)activate(c,selectedId).catch(e=>{selectedId=null;status(e.message+' Selecciona el archivo autorizado.',true);picker(c);});else picker(c);
        },error_callback:()=>{if(gen===generation)status('No se completó el inicio de sesión de Google.',true);}});
        tokenClient.requestAccessToken({prompt:''});
-     }catch(e){el('drive-config').open=true;status(e.message,true);}
+     }catch(e){stop();el('drive-config').open=true;status(e.message,true);}
      finally{el('drive-connect').disabled=false;}
    };
    el('drive-pick').onclick=()=>{try{if(!token){status('Conecta Google primero.');return;}picker(config());}catch(e){status(e.message,true);}};
@@ -86,6 +92,6 @@
    el('drive-forget').onclick=()=>{stop({forget:true,clean:true});status('Se olvidó la configuración local. Puedes revocar el permiso en tu cuenta de Google.');};
    return {stop,refresh};
  }
- const api={parseBundle,validateConfig,connect};
+ const api={parseBundle,validateConfig,connect,approved};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TramaDriveSync=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

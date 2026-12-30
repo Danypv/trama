@@ -152,3 +152,16 @@ Escribe solo un archivo nuevo fuera del repositorio. La tarea semanal
 actualiza el mismo ID de Drive después de validar el paquete, verificando
 la identidad, privacidad y checksum de los bytes. Las cifras del índice
 no son precios en vivo; las fichas sin evidencia reciente vencen a los 15 días.
+
+### Acceso privado a TRAMA
+
+La portada y la metodología son públicas. El buscador, la comparación y el
+observatorio esperan una autorización OAuth y una lectura válida del archivo
+privado de Google Drive. La aplicación no publica la cosecha ni sus precios.
+Los permisos de Drive, no la visibilidad de los botones, son la barrera real:
+el administrador debe agregar cada usuario de prueba en Google Auth Platform
+y compartir únicamente el archivo privado con permiso de lector. No activar
+«cualquier persona con el enlace». La clave de navegador restringida se
+configura una vez por dispositivo; no introducir un secreto de cliente.
+Cerrar sesión, vencer el token o perder acceso elimina los datos de la pestaña.
+El colector semanal mantiene el mismo archivo y conserva los dos últimos cortes.
