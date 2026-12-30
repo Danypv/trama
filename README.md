@@ -162,3 +162,15 @@ y compartir únicamente el archivo privado con permiso de lector. No activar
 «cualquier persona con el enlace». La clave de navegador restringida solo se usa en la vinculación inicial de Google Picker, si el permiso por archivo todavía no existe; no introducir un secreto de cliente.
 Cerrar sesión, vencer el token o perder acceso elimina los datos de la pestaña.
 El colector semanal mantiene el mismo archivo y conserva los dos últimos cortes.
+
+### Ampliación del catálogo privado
+
+El validador admite los dominios oficiales de las 16 marcas contempladas
+en el proyecto, con rutas de ficha compatibles con sus plataformas y género
+declarado o desconocido. Esto no habilita automáticamente APIs de comercios
+ni concede autorización para una extracción comercial masiva. Se conservan
+solo precios y datos factuales con su evidencia, sin estimar inventario ni
+descuentos no confirmados. Se valida la ampliación en un paquete privado
+independiente antes de reemplazar el archivo activo de Drive, conservando
+el mismo identificador de archivo para no perder las autorizaciones.
+La ampliación del mismo día no representa un segundo corte semanal.

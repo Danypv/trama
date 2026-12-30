@@ -33,6 +33,7 @@ function setOptions(id,label,values,display=x=>x){
 function resetFilters(){['q','brand','material','silhouette'].forEach(id=>el(id).value='');el('sort').value='default';}
 function refreshCatalog(){
  setOptions('brand','Todas las marcas',[...new Set(data.map(p=>p.brand))].sort());
+ setOptions('weekly-brand','Todas las marcas',[...new Set([...data.map(p=>p.brand),...(weekly?.rows||[]).map(r=>r.brand)])].sort());
  setOptions('material','Todos los materiales',[...new Set(data.flatMap(p=>Object.keys(p.materials||{})))].sort((a,b)=>a.localeCompare(b,'es')));
  setOptions('silhouette','Todas las siluetas',[...new Set(data.map(p=>TramaVocabulario.fitKey(p.fit)).filter(Boolean))].sort(),key=>(TramaVocabulario.fitLabel(key)?TramaVocabulario.fitLabel(key)+' · ':'')+key);
  resetFilters();

@@ -3,7 +3,14 @@
   'use strict';
   const MAX=5*1024*1024, MAX_ROWS=10000;
   const FIELDS=['marca','referencia','codigo_variante_observado','categoria','silueta','precio_observado_COP','precio_base_mostrado_COP','color_declarado','composicion_declarada','antiguedad_indice_reportada','url_oficial','fecha_consulta','mercado','genero','estado_precio','publicado_en_trama','nota_control_calidad'];
-  const HOSTS={"Chevignon":'www.chevignon.com.co',"Americanino":'www.americanino.com',"Levi's":'www.levi.com.co'};
+  const HOSTS={"Chevignon":"www.chevignon.com.co","Americanino":"www.americanino.com","Mango":"shop.mango.com","Naf Naf":"www.nafnaf.com.co","Esprit":"www.esprit.com.co","G-Star RAW":"www.g-star.com.co","American Eagle":"www.ae.com.co","Rifle":"www.rifle.com.co","Vélez":"www.velez.com.co","Levi's":"www.levi.com.co","Diesel":"co.diesel.com","Zara":"www.zara.com","Tennis":"www.tennis.com.co","Studio F":"www.studiof.com.co","Superdry":"www.superdry.com.co","Whitman":"whitmanstore.com.co"};
+  const GENDERS=new Set(["Hombre","Mujer","Unisex","No declarado"]);
+  function productPath(brand,path){
+    if(brand==="Mango")return /^\/co\/es\/p\/[^/]+\/.+\/\d{8}\/\d{2}\/\d{2}$/.test(path);
+    if(brand==="Zara")return /^\/co\/es\/[^/]+-p\d{8}\.html$/.test(path);
+    if(["Esprit","G-Star RAW","Whitman"].includes(brand))return /^\/products\/[^/]+$/.test(path);
+    return /^\/[^/]+\/p$/.test(path);
+  }
   const CATEGORIES=new Set(['Jeans','Camisas','Camisas manga larga','Polos','Camisetas','Chaquetas','Pantalones']);
   const safe=(s,max=150)=>typeof s==='string'&&s.length<=max&&!/[\u0000-\u001f\u007f<>]/u.test(s);
   const norm=s=>s.toLowerCase().normalize('NFC');
@@ -69,10 +76,10 @@
       try{
         if(!FIELDS.every(k=>safe(r[k],k==='url_oficial'?1500:500)))throw Error('Campo no válido.');
         const brand=r.marca.replace('’',"'"),host=HOSTS[brand];
-        if(!host||!Object.hasOwn(HOSTS,brand)||r.mercado!=='CO'||r.genero!=='Hombre'||r.estado_precio!=='indexado_no_confirmado_en_vivo'||r.publicado_en_trama!=='no')throw Error('Registro ajeno al piloto documental CO.');
+        if(!host||!Object.hasOwn(HOSTS,brand)||r.mercado!=='CO'||!GENDERS.has(r.genero)||r.estado_precio!=='indexado_no_confirmado_en_vivo'||r.publicado_en_trama!=='no')throw Error('Registro ajeno al catálogo documental CO.');
         if(!/^[\p{L}\p{N}-]{1,50}$/u.test(r.referencia)||!/[\p{L}\p{N}]/u.test(r.codigo_variante_observado)||!/^[-\p{L}\p{N}]{1,60}$/u.test(r.codigo_variante_observado))throw Error('Referencia o variante inválida.');
         const url=new URL(r.url_oficial);
-        if(url.protocol!=='https:'||url.host!==host||url.username||url.password||url.search||url.hash||!url.pathname.endsWith('/p'))throw Error('URL fuera de la fuente oficial.');
+        if(url.protocol!=='https:'||url.host!==host||url.username||url.password||url.search||url.hash||!productPath(brand,url.pathname))throw Error('URL fuera de la fuente oficial.');
         if(!CATEGORIES.has(r.categoria))throw Error('Categoría fuera del piloto.');
         const d=day(r.fecha_consulta),a=age(r.antiguedad_indice_reportada);
         if(d>now)throw Error('Fecha de consulta futura.');
@@ -84,7 +91,7 @@
         if(now-(d-a)>14){expired++;continue;}
         const fit=['No declarada','No confirmada'].includes(r.silueta)?'':r.silueta;
         products.push({brand,ref:r.referencia,variant:r.codigo_variante_observado,category:r.categoria,fit,
-          name:[r.categoria,fit,'hombre'].filter(Boolean).join(' · '),color:r.color_declarado,gender:r.genero,rise:null,
+          name:[r.categoria,fit,r.genero==='No declarado'?'':r.genero.toLowerCase()].filter(Boolean).join(' · '),color:r.color_declarado,gender:r.genero,rise:null,
           price:amount,original,materials,url:url.href,date:r.fecha_consulta,
           indexAge:r.antiguedad_indice_reportada,priceStatus:'Indexado · no confirmado en vivo',note:r.nota_control_calidad,raw:r});
       }catch(e){throw Error('Fila '+(i+2)+': '+(e instanceof Error?e.message:'registro inválido'));}
@@ -100,3 +107,4 @@
   const api={parse,unique,cotton,encode,todayBogota,escapeHtml:esc,MAX};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TramaCatalogoLocal=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
+
