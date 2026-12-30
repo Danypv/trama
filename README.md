@@ -135,9 +135,7 @@ La opción «Conectar Google Drive» usa Google Identity Services y el
 Selector de Google con el alcance por archivo `drive.file`. El selector
 solo admite archivos JSON y el código solo lee el archivo elegido llamado
 `TRAMA_catalogo_privado.json`. No solicita acceso a toda la unidad ni
-publica registros; no guarda tokens ni precios. La configuración pública
-del cliente OAuth y el ID del archivo se recuerdan localmente, y pueden
-olvidarse. Una vez autorizada, la pestaña consulta Drive cada cinco minutos;
+publica registros; no guarda tokens ni precios. El identificador del archivo y la configuración OAuth pública se incluyen en la aplicación; no son credenciales. Google Drive verifica los permisos de cada lectura. La clave de navegador solo se requiere si Google pide vincular el archivo por primera vez; no se necesita almacenamiento local para ingresar de nuevo. Una vez autorizada, la pestaña consulta Drive cada cinco minutos;
 al vencer la sesión, se debe volver a conectar. La primera conexión requiere
 un proyecto de Google Cloud sin facturación, APIs Drive y Picker habilitadas,
 cliente OAuth web con origen `https://somosdemas.com`, número del proyecto y
@@ -161,7 +159,6 @@ privado de Google Drive. La aplicación no publica la cosecha ni sus precios.
 Los permisos de Drive, no la visibilidad de los botones, son la barrera real:
 el administrador debe agregar cada usuario de prueba en Google Auth Platform
 y compartir únicamente el archivo privado con permiso de lector. No activar
-«cualquier persona con el enlace». La clave de navegador restringida se
-configura una vez por dispositivo; no introducir un secreto de cliente.
+«cualquier persona con el enlace». La clave de navegador restringida solo se usa en la vinculación inicial de Google Picker, si el permiso por archivo todavía no existe; no introducir un secreto de cliente.
 Cerrar sesión, vencer el token o perder acceso elimina los datos de la pestaña.
 El colector semanal mantiene el mismo archivo y conserva los dos últimos cortes.
