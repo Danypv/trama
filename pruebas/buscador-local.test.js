@@ -47,3 +47,31 @@ test('dos cortes privados muestran variación y salen al perder acceso',()=>{
  assert.match(a.get('weekly-rows').innerHTML,/Bajó/);assert.match(a.get('weekly-period').textContent,/7 días entre cortes/);
  a.deny();assert.equal(a.get('weekly-panel').hidden,true);assert.equal(a.get('weekly-rows').innerHTML,'');assert.equal(a.get('observatorio').hidden,true);
 });
+
+test('género declarado, combinación de filtros, restablecimiento y privacidad',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ assert.match(html,/<label for="gender">Género<\/label><select id="gender"><option value="">Todos los géneros<\/option><option value="Hombre">Masculino<\/option><option value="Mujer">Femenino<\/option><option value="Unisex">Unisex<\/option><\/select>/);
+ const rows=['Hombre','Mujer','Unisex','No declarado'].map((gender,i)=>{
+   const r=row.slice();r[1]='TEST-'+i;r[2]='TEST-'+i+'-A';r[13]=gender;
+   if(i===2){r[0]='Chevignon';r[10]='https://www.chevignon.com.co/test-unisex/p';}
+   return r;
+ });
+ const a=app();a.load([fields,...rows].map(r=>r.join(',')).join('\n'));
+ assert.equal(a.get('count').textContent,'4 de 4 referencias · 4 fichas');
+ for(const [i,gender] of ['Hombre','Mujer','Unisex'].entries()){
+   a.get('gender').value=gender;a.get('gender').listeners.input();
+   assert.equal(a.get('count').textContent,'1 de 4 referencias · 1 fichas');
+   assert.match(a.get('cards').innerHTML,new RegExp('TEST-'+i+'-A'));
+   assert.doesNotMatch(a.get('cards').innerHTML,/TEST-3-A/);
+ }
+ a.get('brand').value='Americanino';a.get('brand').listeners.input();
+ assert.equal(a.get('count').textContent,'0 de 4 referencias · 0 fichas');
+ a.get('brand').value='Chevignon';a.get('brand').listeners.input();
+ assert.equal(a.get('count').textContent,'1 de 4 referencias · 1 fichas');
+ a.get('q').value='TEST-0';a.get('q').listeners.input();
+ assert.equal(a.get('count').textContent,'0 de 4 referencias · 0 fichas');
+ a.get('reset').onclick();assert.equal(a.get('gender').value,'');
+ assert.equal(a.get('count').textContent,'4 de 4 referencias · 4 fichas');
+ a.select(0,1,2,3);assert.match(a.get('table').innerHTML,/<td>Género<\/td><td>Masculino<\/td><td>Femenino<\/td><td>Unisex<\/td><td>No declarado<\/td>/);
+ a.get('gender').value='Mujer';a.deny();assert.equal(a.get('gender').value,'');assert.equal(a.get('cards').innerHTML,'');
+});
